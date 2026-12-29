@@ -10,14 +10,14 @@ function playFilm(card){
   $('#film').textContent=title;
   $('.nextFilm').setAttribute('aria-label','Next film');
   video.setAttribute('aria-label',title);
-  video.poster=card?card.querySelector('img').src:$('.hero picture img').src;
+  video.poster=card?card.querySelector('img').src:$('.hero picture img').currentSrc;
   video.src='assets/'+(card?.dataset.src||'reel')+'.mp4';
   if(!dialog.open)dialog.showModal();
   video.play().catch(()=>video.focus());
 }
 $('.cover').onclick=()=>playFilm(null);
 $('.nextFilm').onclick=()=>{
-  const list=cards;
+  const list=all('.project');
   playFilm(list[(list.indexOf(current)+1)%list.length]);
 };
 dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
@@ -153,3 +153,12 @@ const trackHeader=()=>siteHeader.classList.toggle('scrolled',scrollY>24);
 addEventListener('scroll',trackHeader,{passive:true});
 trackHeader();
 matchMedia('(min-width:761px)').addEventListener('change',()=>toggle(false));
+
+$('.sort select').onchange=e=>{
+ const mode=e.target.value;
+ const duration=c=>Number(c.querySelector('.stamp').textContent.split(':').pop());
+ const sorted=[...cards].sort((a,b)=>mode==='featured'?a.dataset.order-b.dataset.order:
+   (duration(a)-duration(b))*(mode==='long'?-1:1));
+ $('.projects').append(...sorted);
+};
+all('[data-project]').forEach(b=>b.onclick=()=>playFilm(cards.find(c=>c.dataset.src===b.dataset.project)));
