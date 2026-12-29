@@ -321,20 +321,19 @@ dialog{padding:0;border:0}
  .marks{width:100%;min-width:0;flex-wrap:wrap;gap:14px 18px;justify-content:center;padding:0}
  .repeat{display:none}
 }
+.scroll-hint{display:none}
 @media(forced-colors:none) and (pointer:fine){
- html,#brief{scrollbar-width:thin;scrollbar-color:#858b94 transparent}
- @supports selector(::-webkit-scrollbar){
-  html,#brief{scrollbar-width:auto;scrollbar-color:auto}
-  ::-webkit-scrollbar{width:7px;height:7px}
-  ::-webkit-scrollbar-track{background:#101318}
-  ::-webkit-scrollbar-thumb{background:#727b87;border:1px solid #101318;border-radius:20px;min-height:40px}
-  ::-webkit-scrollbar-thumb:hover{background:var(--blue)}
-  ::-webkit-scrollbar-thumb:active{background:var(--deep-blue)}
-  #brief::-webkit-scrollbar-track{background:var(--paper)}
-  #brief::-webkit-scrollbar-thumb{border-color:var(--paper)}
+ html,#brief{scrollbar-width:thin;scrollbar-color:rgba(126,130,136,.20) transparent}
+ html.has-hint{scrollbar-width:none}
+ html.has-hint::-webkit-scrollbar{display:none}
+ html:not(:has(dialog[open])) .scroll-hint:not([hidden]){
+  display:block;position:fixed;right:0;top:0;width:12px;z-index:999;
+  mix-blend-mode:difference;touch-action:none;user-select:none
  }
+ .scroll-hint::after{content:"";position:absolute;inset:0 3px 0 auto;width:3px;border-radius:8px;background:white;opacity:.13}
+ .scroll-hint:hover::after{opacity:.22}
+ .scroll-hint:active::after{opacity:.32}
 }
-
 
 @media (min-width:681px) and (max-aspect-ratio: 999/1000){
  .hero .rail{align-items:start}

@@ -162,3 +162,39 @@ if(!reduced.matches && 'IntersectionObserver' in window){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)all('video').forEach(v=>v.pause())});
 
+
+ // Keep the page edge transparent across light and dark sections.
+if (window.ResizeObserver && CSS.supports('selector(:has(*))') && CSS.supports('mix-blend-mode','difference')) {
+ const hint=document.createElement('div'), page=document.documentElement;
+ hint.className='scroll-hint';
+ hint.setAttribute('aria-hidden','true');
+ document.body.append(hint);
+ const fine=matchMedia('(pointer:fine) and (forced-colors:none)');
+ let ratio=0, drag=null;
+ function positionHint(){
+  if(ratio)hint.style.transform='translateY('+(Math.max(0,scrollY)*ratio)+'px)';
+ }
+ function sizeHint(){
+  page.classList.toggle('has-hint',fine.matches);
+  const height=page.clientHeight, range=page.scrollHeight-height;
+  hint.hidden=!fine.matches || range<=0;
+  const length=Math.max(36,height*height/page.scrollHeight);
+  ratio=hint.hidden?0:(height-length)/range;
+  hint.style.height=length+'px';
+  positionHint();
+ }
+ hint.addEventListener('pointerdown',e=>{
+  if(e.button!==0 || !ratio || !e.isPrimary)return;
+  hint.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,y:e.clientY,top:scrollY};
+ });
+ hint.addEventListener('pointermove',e=>{
+  if(drag?.id===e.pointerId && ratio)scrollTo({top:drag.top+(e.clientY-drag.y)/ratio,behavior:'instant'});
+ });
+ hint.addEventListener('lostpointercapture',()=>{drag=null});
+ fine.addEventListener('change',sizeHint);
+ addEventListener('resize',sizeHint);
+ addEventListener('scroll',positionHint,{passive:true});
+ new ResizeObserver(sizeHint).observe(document.body);
+ sizeHint();
+}
