@@ -1,0 +1,13 @@
+MADE BY HUMAN
+WHAT TO SHARE FROM FIGMA
+
+[ ] Mark the happy path.
+Duplicate the screens for one successful task into a separate page. Put them in order, from the first interaction to the finished result.
+
+[ ] Show the states in between.
+Include the open menu, the loading state and the success message. These small moments tell us how the interface should move.
+
+[ ] Use demo data.
+Replace customer details with realistic sample content. Include a vector logo, type guidelines and a note about anything that might change before launch.
+
+https://hellomotionsaas-coder.github.io/made-by-human/

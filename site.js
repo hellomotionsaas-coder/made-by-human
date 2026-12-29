@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const dialog=$('#player'), video=$('#player video'), cards=all('.project');
 let current;
-function playFilm(card){
+function playFilm(card,offset=0){
   current=card;
   $('.retry').hidden=true;
   all('.frame video').forEach(v=>v.pause());
@@ -12,6 +12,7 @@ function playFilm(card){
   video.setAttribute('aria-label',title);
   video.poster=card?card.querySelector('img').src:$('.hero picture img').currentSrc;
   video.src='assets/'+(card?.dataset.src||'reel')+'.mp4';
+  if(offset)video.currentTime=offset;
   if(!dialog.open)dialog.showModal();
   video.play().catch(()=>video.focus());
 }
@@ -105,7 +106,7 @@ form.onsubmit=e=>{
   answers[step++]=value;
   render();
 };
-all('.start').forEach(b=>b.onclick=()=>{step=0;toggle(false);brief.showModal();render()});
+all('.start').forEach(b=>b.onclick=()=>{step=0;answers[2]=b.dataset.kind||'';toggle(false);brief.showModal();render()});
 all('.back').forEach(b=>b.onclick=()=>{step=Math.max(0,step-1);render()});
 $('.exit').onclick=()=>brief.close();
 brief.onclose=()=>{$('#calendar a').removeAttribute('href');answers.fill('');$('#summary').textContent='';fields.replaceChildren()};
@@ -202,7 +203,7 @@ if('IntersectionObserver' in window){
    ],{duration:640,delay,fill:'backwards',easing:'cubic-bezier(.22,.65,.32,1)'});
   }
  },{threshold:.04});
- all('.workHead,.study,.project,.sectionHead,.steps h2,.chapter,.art,.questions h2,details,.cta h2,.cta .dotmark').forEach(el=>enter.observe(el));
+ all('.guides button,.breakHead,.choices,.workHead,.study,.project,.sectionHead,.steps h2,.chapter,.art,.questions h2,details,.cta h2,.cta .dotmark').forEach(el=>enter.observe(el));
 }
 
 for(const el of all('.pill,.still,.project')){
@@ -255,3 +256,31 @@ if (window.ResizeObserver && CSS.supports('selector(:has(*))') && CSS.supports('
  new ResizeObserver(sizeHint).observe(document.body);
  sizeHint();
 }
+
+function selectPanel(buttons,panels,index){
+ buttons.forEach((button,i)=>{
+  button.setAttribute('aria-pressed',String(i===index));
+  panels[i].hidden=i!==index;
+ });
+}
+for(const [selector,panels] of [['.choices button','.formatPanel'],['.filmstrip button','.note']]){
+ const group=all(selector),items=all(panels);
+ group.forEach((button,i)=>button.onclick=()=>selectPanel(group,items,i));
+}
+all('[data-seek]').forEach(b=>b.onclick=()=>playFilm(cards.find(c=>c.dataset.src==='claude'),Number(b.dataset.seek)));
+const guide=$('#guide'),guideTitle=$('#guideTitle');
+if(location.protocol==='file:'){
+ const link=$('#saveGuide');
+ link.target='_blank';
+ link.textContent='Open printable guide ↗';
+ link.removeAttribute('download');
+}
+all('[data-guide]').forEach(button=>button.onclick=()=>{
+ const articles=all('#guide article');
+ const article=articles[Number(button.dataset.guide)];
+ articles.forEach(item=>item.hidden=item!==article);
+ guideTitle.textContent=button.querySelector('strong').textContent;
+ $('#guideStage').textContent=article.dataset.stage;
+ $('#saveGuide').href='assets/'+button.dataset.file;
+ guide.showModal();guide.scrollTop=0;guideTitle.focus({preventScroll:true});
+});

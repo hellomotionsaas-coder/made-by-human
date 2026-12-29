@@ -1,0 +1,13 @@
+MADE BY HUMAN
+THE LAUNCH-DAY CHECKLIST
+
+[ ] Watch once with sound off.
+Can a new viewer identify the product and what just changed? Check the opening, captions and last frame on an actual phone.
+
+[ ] Try the video in context.
+Load the launch page on a narrow screen. Check the poster, play button and crop. Make sure the most important part of the interface stays readable.
+
+[ ] Follow the next step.
+Open the link from the launch page in a signed-out browser. Walk through signup or the waitlist, then confirm the follow-up message arrives.
+
+https://hellomotionsaas-coder.github.io/made-by-human/
