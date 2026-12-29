@@ -2,13 +2,13 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const dialog=$('#player'), video=$('#player video'), cards=all('.project');
 let current;
-function playFilm(card,offset=0){
+function playVideo(card,offset=0){
   current=card;
   $('.retry').hidden=true;
   all('.frame video').forEach(v=>v.pause());
   const title=card?card.querySelector('.title').textContent:'Studio showreel';
-  $('#film').textContent=title;
-  $('.nextFilm').setAttribute('aria-label','Next film');
+  $('#videoTitle').textContent=title;
+  $('.nextvideo').setAttribute('aria-label','Next video');
   video.setAttribute('aria-label',title);
   video.poster=card?card.querySelector('img').src:$('.hero picture img').currentSrc;
   video.src='assets/'+(card?.dataset.src||'reel')+'.mp4';
@@ -16,17 +16,17 @@ function playFilm(card,offset=0){
   if(!dialog.open)dialog.showModal();
   video.play().catch(()=>video.focus());
 }
-$('.cover').onclick=()=>playFilm(null);
-$('.nextFilm').onclick=()=>{
+$('.cover').onclick=()=>playVideo(null);
+$('.nextvideo').onclick=()=>{
   const list=all('.project:not([hidden])');
-  playFilm(list[(list.indexOf(current)+1)%list.length]);
+  playVideo(list[(list.indexOf(current)+1)%list.length]);
 };
 dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
 video.onerror=()=>{if(dialog.open && video.hasAttribute('src'))$('.retry').hidden=false};
-$('.retry').onclick=()=>playFilm(current);
+$('.retry').onclick=()=>playVideo(current);
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 cards.forEach(card=>{
-  card.onclick=()=>playFilm(card);
+  card.onclick=()=>playVideo(card);
   const preview=card.querySelector('video');
   let previewDelay;
   card.onpointerenter=e=>{
@@ -122,8 +122,7 @@ function toggle(open){
  nav.classList.toggle('open',open);
  $('main').inert=open;
  $('footer').inert=open;
- if(!open)showServices(false);
- else nav.scrollTop=0;
+ if(open)nav.scrollTop=0;
  menu.setAttribute('aria-expanded',String(open));
  menu.setAttribute('aria-label',open?'Close menu':'Menu');
  header.classList.toggle('menuOpen',open);
@@ -133,20 +132,14 @@ menu.onclick=e=>{
  toggle(open);
  if(open && !e.detail)nav.querySelector('a').focus({preventScroll:true});
 };
-document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!serviceTrigger.contains(e.target))toggle(false)});
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}
 });
 header.addEventListener('focusout',e=>{if(e.relatedTarget && !header.contains(e.relatedTarget))toggle(false)});
 matchMedia('(min-width:861px)').addEventListener('change',()=>toggle(false));
-$('.watch').onclick=()=>playFilm(null);
-$('.sort select').onchange=e=>{
- const mode=e.target.value;
- $('.projects').append(...[...cards].sort((a,b)=>mode==='featured'?a.dataset.order-b.dataset.order:
-   (a.dataset.time-b.dataset.time)*(mode==='long'?-1:1)));
- fadeGallery();
-};
-all('[data-project]').forEach(b=>b.onclick=()=>playFilm(cards.find(c=>c.dataset.src===b.dataset.project)));
+$('.watch').onclick=()=>playVideo(null);
+all('[data-project]').forEach(b=>b.onclick=()=>playVideo(cards.find(c=>c.dataset.src===b.dataset.project)));
 const chapters=all('.chapter button'),scenes=all('.art img');
 function chooseChapter(i){
  $('.stepControls span').textContent='0'+(i+1)+' / 04';
@@ -166,9 +159,6 @@ chapters.forEach((button,i)=>{
  };
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-function fadeGallery(){
- if(!reduced.matches) $('.projects').animate([{opacity:.68},{opacity:1}],{duration:155,easing:'ease-out'});
-}
 const destinations=all('nav > a').map(link=>({link,section:$(link.hash)}));
 let framePending=false,previousLink;
 function paintPage(){
@@ -234,78 +224,32 @@ if (window.ResizeObserver && CSS.supports('selector(:has(*))') && CSS.supports('
  sizeHint();
 }
 
-function selectPanel(buttons,panels,index){
- buttons.forEach((button,i)=>{
-  button.setAttribute('aria-pressed',String(i===index));
-  panels[i].hidden=i!==index;
- });
-}
-for(const [selector,panels] of [['.choices button','.formatPanel'],['.filmstrip button','.note']]){
- const group=all(selector),items=all(panels);
- group.forEach((button,i)=>button.onclick=()=>selectPanel(group,items,i));
-}
-all('[data-seek]').forEach(b=>b.onclick=()=>playFilm(cards.find(c=>c.dataset.src==='claude'),Number(b.dataset.seek)));
-const guide=$('#guide'),guideTitle=$('#guideTitle');
-if(location.protocol==='file:'){
- const link=$('#saveGuide');
- link.target='_blank';
- link.textContent='Open printable guide ↗';
- link.removeAttribute('download');
-}
-all('[data-guide]').forEach(button=>button.onclick=()=>{
- const articles=all('#guide article');
- const article=articles[Number(button.dataset.guide)];
- articles.forEach(item=>item.hidden=item!==article);
- guideTitle.textContent=button.querySelector('strong').textContent;
- $('#guideStage').textContent=article.dataset.stage;
- $('#saveGuide').href='assets/'+button.dataset.file;
- guide.showModal();guide.scrollTop=0;guideTitle.focus({preventScroll:true});
-});
-
-// Service navigation
-const serviceTrigger=$('.serviceTrigger'),services=$('.serviceMenu');
-const desktopNav=matchMedia('(min-width:861px)');
-function showServices(open){
- services.classList.toggle('expanded',open);
- serviceTrigger.setAttribute('aria-expanded',String(open));
-}
-services.onpointerenter=e=>{if(desktopNav.matches && e.pointerType==='mouse')showServices(true)};
-services.onpointerleave=()=>{if(!$('#serviceLinks').contains(document.activeElement))showServices(false)};
-services.onfocusout=e=>{if(!services.contains(e.relatedTarget))showServices(false)};
-serviceTrigger.onclick=e=>{
- showServices(e.detail&&e.pointerType==='mouse'?true:!services.classList.contains('expanded'));
-};
-services.onkeydown=e=>{
- if(!desktopNav.matches)return;
- if(e.key==='Escape'){showServices(false);serviceTrigger.focus()}
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-  e.preventDefault();showServices(true);
-  const links=all('#serviceLinks a'),i=links.indexOf(document.activeElement);
-  links[(i+(e.key==='ArrowDown'?1:-1)+links.length)%links.length].focus();
- }
-};
-all('[data-format]').forEach(a=>a.onclick=()=>selectPanel(all('.choices button'),all('.formatPanel'),Number(a.dataset.format)));
-
-all('[data-open]').forEach(b=>b.onclick=()=>all('[data-guide]')[Number(b.dataset.open)].click());
-const filterButtons=all('.filters button');
-filterButtons.forEach((button,i)=>button.onclick=()=>{
- filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- for(const card of cards){
-  card.hidden=i!==0 && card.dataset.kind!==button.textContent;
-  if(card.hidden)card.querySelector('video').pause();
- }
- fadeGallery();
-});
-all('.caseToggle').forEach(b=>b.onclick=()=>{
- const panel=document.getElementById(b.getAttribute('aria-controls'));
- panel.hidden=!panel.hidden;
- b.setAttribute('aria-expanded',String(!panel.hidden));
- b.firstChild.textContent=panel.hidden?'Read case study ':'Close story ';
-});
-
 all('.stepControls button').forEach((control,i)=>{
  control.onclick=()=>{
   const index=chapters.findIndex(ch=>ch.getAttribute('aria-expanded')==='true');
   chooseChapter((index+(i?1:-1)+chapters.length)%chapters.length);
+ };
+});
+
+function handleBriefLink(){
+ if(location.hash!=='#brief-start')return;
+ if(!brief.open)$('header .start').click();
+}
+addEventListener('hashchange',handleBriefLink);
+handleBriefLink();
+all('details').forEach(row=>{
+ const summary=row.querySelector('summary');
+ let motion,expanded=row.open;
+ summary.onclick=e=>{
+  e.preventDefault();
+  expanded=!expanded;
+  const from=row.getBoundingClientRect().height;
+  motion?.cancel();
+  row.open=true;
+  row.classList.toggle('expanded',expanded);
+  const to=expanded?row.getBoundingClientRect().height:summary.getBoundingClientRect().height;
+  if(reduced.matches || !row.animate){row.open=expanded;return}
+  motion=row.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.22,.75,.25,1)'});
+  motion.onfinish=()=>{row.open=expanded;motion=null};
  };
 });
