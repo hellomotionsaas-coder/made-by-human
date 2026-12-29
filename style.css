@@ -238,3 +238,21 @@ h1{white-space:nowrap}
  }
 }
 
+
+/* Keep native touch scrolling and system high-contrast controls. */
+@media (forced-colors:none){
+  :root,#brief{scrollbar-color:var(--orange) var(--paper)}
+  @media (pointer:fine){
+    @supports selector(::-webkit-scrollbar){
+      :root,#brief{scrollbar-color:auto}
+      :is(html,#brief)::-webkit-scrollbar{width:14px;height:14px}
+      :is(html,#brief)::-webkit-scrollbar-track{background:var(--paper)}
+      :is(html,#brief)::-webkit-scrollbar-thumb{
+        background:var(--orange);border:3px solid var(--paper);
+        border-radius:20px;min-height:44px
+      }
+      :is(html,#brief)::-webkit-scrollbar-thumb:hover{background:#d93e16}
+      :is(html,#brief)::-webkit-scrollbar-thumb:active{background:var(--ink)}
+    }
+  }
+}
