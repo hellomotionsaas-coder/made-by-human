@@ -39,8 +39,8 @@ cards.forEach(card=>{
 const brief=$('#brief'), form=$('#steps'), fields=$('#fields'), cal=$('#calendar');
 const questions=[
   ['What’s your name?','Your full name'],
-  ['Where can we find your brand?','Website or @socialhandle'],
-  ['What are we making?',['Launch film','Product demo','Short-form reels','Meta ads','YouTube videos','Something else']],
+  ['Where can we see your product?','Product URL or company name'],
+  ['What kind of video do you need?',['Product launch video','Feature reveal','Animated product demo','SaaS explainer','Launch teaser','Help me choose']],
   ['When do you need it?',['Within 2 weeks','In 2–4 weeks','In 1–2 months','I’m flexible']],
   ['What’s your budget?',['$0–$500','$500–$1,000','$1,000–$1,500','$1,500–$2,000','$2,000–$3,000','$3,000–$4,000','$4,000–$5,000','$5,000+']]
 ];
@@ -53,7 +53,7 @@ function book(){
   const summary=[site,'Project: '+type,'Timeline: '+deadline,'Budget: '+budget+' USD'].join('\n');
   url.searchParams.set('name',name);
   url.searchParams.set('link',summary);
-  url.searchParams.set('What-type-of-content-do-you-need',['Short-form reels','Meta ads','YouTube videos'].includes(type)?type:'Other');
+  url.searchParams.set('What-type-of-content-do-you-need','Other');
   $('#calendar a').href=url.href;
   $('#summary').textContent=name+' · '+site+'\n'+type+' · '+deadline+' · '+budget+' USD';
   window.open(url.href,'_blank','noopener,noreferrer');
