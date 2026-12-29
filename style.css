@@ -1,12 +1,12 @@
 @font-face{font-family:Switzer;src:url(assets/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#1d1d1f;--paper:#f5f5f7;--blue:#0071e3;--edge:5vw;--bar:82px;--wrap:min(90vw,1200px);scroll-padding-top:var(--bar);scroll-behavior:smooth}
+:root{--ink:#1d1d1f;--paper:#f5f5f7;--blue:#0081FB;--deep-blue:#0064E0;--edge:5vw;--bar:82px;--wrap:min(90vw,1200px);scroll-padding-top:var(--bar);scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Switzer,Arial,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 a,button,summary{color:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;letter-spacing:inherit;border:0;padding:0;background:none}
-:focus-visible{outline:3px solid #2997ff;outline-offset:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 header{position:fixed;top:0;left:0;right:0;color:white;z-index:10;transition:background .3s}
 header.scrolled,header:has(.open){background:#08090deb;backdrop-filter:blur(22px)}
 .navInner,nav,.brand,.pill,.workHead,.playerBar,.briefTop,.actions,.links,.bottom,.cover,.logo-scroll-left,.higgs{display:flex;align-items:center}
@@ -21,7 +21,7 @@ nav a{opacity:.85;padding:11px 0}
 nav a:hover{opacity:1}
 .menu{display:none}
 .pill,.cover{border-radius:50px;justify-content:center;gap:12px;font-weight:550;white-space:nowrap;height:48px;padding:0 23px;background:var(--blue);color:white}
-.pill:hover,.cover:hover{background:#0077ed}
+.pill:hover,.cover:hover{background:var(--deep-blue)}
 header .pill{background:#fff;color:var(--ink);font-size:15px;height:42px;padding:0 19px}
 header .pill:hover{background:#e5e9f1}
 .pill span,.textlink span{font:19px Arial}
@@ -37,21 +37,21 @@ h1,h2,h3,p{margin:0}
 h1,h2{font-weight:600;line-height:1.04;letter-spacing:-.052em}
 h1{font-size:clamp(50px,min(5.5vw,8.5svh),86px);text-wrap:balance}
 .intro p{font-size:clamp(17px,1.36vw,21px);max-width:505px;text-wrap:balance;margin:22px auto 30px;color:#d1d5de;line-height:1.42}
-.cover{font-size:16px;height:52px;flex:none;padding:0 24px;box-shadow:0 6px 30px #006eff35}
+.cover{font-size:16px;height:52px;flex:none;padding:0 24px;box-shadow:0 6px 30px #0081fb40}
 .cover i{width:12px;height:14px;background:white;clip-path:polygon(0 0,100% 50%,0 100%)}
 .cover span{font-size:13px;color:white;font-variant-numeric:tabular-nums;border-left:1px solid #ffffff66;padding-left:13px}
-.logo-row-container{margin-top:auto;width:100%;padding:0 5%}
-.logo-scroll-left{justify-content:space-between;gap:2vw;height:clamp(96px,14svh,150px);border-top:1px solid #fff3}
-.logo-scroll-left img{display:block;height:auto;object-fit:contain}
-.invideo{width:min(11vw,138px)}
-.higgs{font-size:clamp(18px,1.75vw,25px);font-weight:600;letter-spacing:-.045em;gap:7px;line-height:1}
-.higgs img{width:1.15em;filter:brightness(0) invert(1)}
-.fire{width:min(10.5vw,131px);filter:brightness(0) invert(1)}
-.isom{width:min(16vw,201px);filter:brightness(0) invert(1)}
-.hsbc{width:min(9.6vw,116px);filter:grayscale(1) invert(1) contrast(3)}
+
+
+
+
+
+
+
+
+
 section{padding:clamp(72px,8vw,126px) 0}
 h2{font-size:clamp(46px,5vw,74px)}
-.textlink{color:#0066cc;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:500}
+.textlink{color:var(--deep-blue);display:flex;align-items:center;gap:9px;font-size:18px;font-weight:500}
 .textlink:hover{text-decoration:underline}
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 22px;margin-top:44px}
 .project{text-align:left;color:#66666b}
@@ -69,11 +69,11 @@ h3,summary{font-weight:550;font-size:clamp(22px,2.15vw,33px);line-height:1.25;le
 .split p,footer p{color:#5d5d63;font-size:clamp(17px,1.4vw,21px);line-height:1.55;margin-top:12px}
 article+article,details+details{padding-top:25px;margin-top:25px;border-top:1px solid #d6d6db}
 #services article{counter-increment:service}
-article h3:before{content:"0" counter(service);font-size:14px;vertical-align:middle;color:#0066cc;letter-spacing:0;margin-right:14px}
+article h3:before{content:"0" counter(service);font-size:14px;vertical-align:middle;color:var(--deep-blue);letter-spacing:0;margin-right:14px}
 #studio{align-items:center;border:0;background:#090a0e;color:white;box-shadow:0 0 0 100vmax #090a0e;clip-path:inset(0 -100vmax)}
 #studio p{color:#c6c6cb;margin-top:20px}
 #studio .start{margin-top:26px}
-.studio-mark{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:radial-gradient(circle,#0a439d 0,transparent 65%)}
+.studio-mark{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:radial-gradient(circle,#0064e0b3 0,transparent 65%)}
 .studio-mark img{position:absolute;height:141%;width:auto;left:50%;top:50%;transform:translate(-15.4%,-50.6%);filter:invert(1)}
 #faq{border:0}
 summary{list-style:none;display:flex;gap:20px;justify-content:space-between}
@@ -112,13 +112,13 @@ dialog button{display:block;margin-left:auto;font-size:30px;width:48px;height:48
  h1{font-size:clamp(32px,8.45vw,54px)}
  .intro p{font-size:16px;max-width:355px;margin:18px auto 23px}
  .cover{height:47px;font-size:15px;padding:0 19px}
- .logo-row-container{padding:0}
- .logo-scroll-left{height:116px;flex-wrap:wrap;align-content:center;justify-content:center;gap:21px 5vw}
- .invideo{width:22vw;max-width:115px}
- .higgs{font-size:clamp(14px,3.9vw,21px);gap:4px}
- .fire{width:21vw;max-width:112px}
- .isom{width:38vw;max-width:185px}
- .hsbc{width:20vw;max-width:105px}
+
+
+
+
+
+
+
  .hero:after{background:linear-gradient(transparent 66%,#0002 75%,#010308da 87%,#020308)}
  section{padding:60px 0}
  .projects{grid-template-columns:1fr;gap:30px;margin-top:30px}
@@ -170,7 +170,7 @@ dialog button{display:block;margin-left:auto;font-size:30px;width:48px;height:48
 #fields input:focus{border-color:var(--blue)}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .options label{padding:17px;cursor:pointer;border:1px solid #19191733;border-radius:14px;display:flex;align-items:center;gap:12px;font-size:19px}
-.options input{margin:0;accent-color:var(--ink);width:17px;height:17px;flex:none}
+.options input{margin:0;accent-color:var(--deep-blue);width:17px;height:17px;flex:none}
 .options label:hover,.options label:focus-within{border-color:var(--ink)}
 .options label:has(:checked){background:#e6f2ff;border-color:var(--blue)}
 #hint{color:#61605d;margin-top:16px;line-height:1.45}
@@ -207,7 +207,7 @@ dialog button{display:block;margin-left:auto;font-size:30px;width:48px;height:48
 #player .nextFilm{flex:none;margin-left:auto;padding:0 6px}
 #player video{display:block;width:100%;height:auto;max-height:calc(100dvh - 76px);aspect-ratio:16/9;object-fit:contain;background:black;border:0}
 #player .retry{position:absolute;top:50%;left:50%;transform:translateX(-50%);background:white;color:black;font-size:16px;width:auto;border-radius:60px;padding:0 20px}
-#player form button:hover,.nextFilm:hover{color:#67b1ff}
+#player form button:hover,.nextFilm:hover{color:#0082FB}
 #brief{height:100%;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 #brief .back{min-height:44px}
 #brief .briefTop{flex-shrink:0}
@@ -250,7 +250,7 @@ dialog button{display:block;margin-left:auto;font-size:30px;width:48px;height:48
         background:var(--blue);border:3px solid var(--paper);
         border-radius:20px;min-height:44px
       }
-      :is(html,#brief)::-webkit-scrollbar-thumb:hover{background:#005abb}
+      :is(html,#brief)::-webkit-scrollbar-thumb:hover{background:var(--deep-blue)}
       :is(html,#brief)::-webkit-scrollbar-thumb:active{background:var(--ink)}
     }
   }
@@ -273,7 +273,7 @@ dialog button{display:block;margin-left:auto;font-size:30px;width:48px;height:48
  .hero picture{top:32%}
  .intro{bottom:41%}
  .intro p{font-size:15px;margin:13px auto 18px}
- .logo-scroll-left{height:102px}
+
 }
 @media(max-width:1050px) and (min-width:761px){
  .hero picture img{object-position:74% center}
@@ -288,5 +288,38 @@ dialog button{display:block;margin-left:auto;font-size:30px;width:48px;height:48
  .intro{bottom:27%}
  .hero-inner{min-height:530px}
  .intro p{font-size:16px}
- .logo-scroll-left{height:88px}
+
 }
+
+/* Eight monochrome marks. Keep every company visible without a carousel. */
+.logo-row-container{margin-top:auto;width:100%;padding:0 2.4%}
+.logo-scroll-left{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #fff3;color:#fff;height:clamp(98px,14svh,150px);font-size:min(1.52vw,20px)}
+.logo-scroll-left img{display:block;object-fit:contain;height:auto;filter:brightness(0) invert(1)}
+.invideo{width:5.1em}
+.higgs,.phoenix,.steam{display:inline-flex;align-items:center;white-space:nowrap;line-height:1;letter-spacing:-.04em;font-weight:600}
+.higgs img{width:1.1em;margin-right:.27em}
+.fire{width:4.95em}
+.isom{width:7.6em}
+.hsbc{width:4.8em}
+.phoenix img{width:1.42em;margin:0 .03em 0 -.25em}
+.steam{font-size:1.12em;letter-spacing:-.025em}
+.steam i{width:.15em;height:1.02em;transform:skewX(-21deg);border-radius:.14em;background:currentColor;margin-right:.37em}
+.kreative{width:4.35em}
+@media(max-width:1050px){
+ .logo-scroll-left{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;align-content:center;row-gap:20px;height:132px;font-size:clamp(15px,1.95vw,19px)}
+ .hero:after{background:linear-gradient(transparent 60%,#010308cc 84%,#020308)}
+}
+@media(max-width:650px){
+ .logo-row-container{padding:0}
+ .logo-scroll-left{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:16px 6vw;height:150px;font-size:clamp(14px,3.85vw,18px)}
+ .logo-scroll-left:before,.logo-scroll-left:after{content:'';flex-basis:100%;height:0;margin-block:-15px}
+ .invideo,.higgs,.fire{order:1}
+ .logo-scroll-left:before{order:2}
+ .isom,.hsbc,.phoenix{order:3}
+ .logo-scroll-left:after{order:4}
+ .steam,.kreative{order:5}
+ .hero:after{background:linear-gradient(transparent 66%,#010308e6 83%,#020308)}
+}
+@media(max-width:365px){.logo-scroll-left{font-size:13px;gap:16px 5vw}}
+@media(max-height:550px) and (orientation:landscape){.logo-scroll-left{height:130px;font-size:14px;gap:14px 4vw}}
+
