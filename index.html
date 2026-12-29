@@ -5,30 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Made by Human — Video Editing & Motion Design</title>
 <meta name="description" content="An independent video editing and motion design agency. Product demos, launch films and social edits.">
-<link rel="icon" href="assets/hand.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="site.js?v=3" defer></script>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css?v=5">
+<script src="site.js?v=5" defer></script>
+<link rel="preload" href="assets/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#030407">
+<meta property="og:title" content="Made by Human — Launch films &amp; motion design">
+<meta property="og:image" content="https://hellomotionsaas-coder.github.io/made-by-human/assets/launch.webp">
 </head>
 <body id="top">
-<header>
-<a class="brand" href="#top" aria-label="Made by Human home"><img src="assets/hand.svg" alt="">Made by<br>Human</a>
+<header><div class="navInner">
+<a class="brand" href="#top" aria-label="Made by Human home"><img src="assets/wordmark.png" alt="Made by Human"></a>
 <nav id="navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#faq">FAQ</a></nav>
 <button class="pill start">Start a project <span>↗</span></button>
 <button class="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
-</header>
+</div></header>
 <main>
-<div class="hero">
-<h1>Made by Human<svg aria-hidden="true" viewBox="-50 -50 100 100"><path d="M0-50V50M-50 0H50M-35-35L35 35M35-35L-35 35" stroke="currentColor" stroke-width="18"/></svg></h1>
-<p>Video editing &amp; motion design for brands and creators.</p>
+<div class="hero" aria-labelledby="hero-heading" data-dark-hero="true">
+<picture><img src="assets/launch.webp" alt="" fetchpriority="high"></picture>
+<div class="hero-inner">
+<div class="grid-line grid-line-animated left" aria-hidden="true"></div>
+<div class="grid-line grid-line-animated right" aria-hidden="true"></div>
+<div class="intro">
+<h1 id="hero-heading">Launch films that make<br>your product click.</h1>
+<p>Send us a rough demo. We’ll script, animate and edit a film that shows why your product matters.</p>
+<button class="cover" aria-label="Play studio showreel, 12 seconds"><i></i>Watch showreel <span>00:12</span></button>
 </div>
-<button class="cover" aria-label="Play studio showreel, 12 seconds">
-<img src="assets/human.webp" alt="" fetchpriority="high">
-<span class="play"></span>
-<span class="caption"><i></i> Studio showreel <small>00:12</small></span>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V2H9M15 2H22V9M22 15V22H15M9 22H2V15" stroke="white" stroke-width="2" fill="none"/></svg>
-</button>
+<div class="logo-row-container" aria-label="Featured brands">
+<div class="logo-scroll-left">
+<img class="invideo" src="assets/invideo.svg" alt="invideo">
+<span class="higgs"><img src="assets/higgs.svg" alt="">Higgsfield</span>
+<img class="fire" src="assets/fire.svg" alt="Fireflies.ai">
+<img class="isom" src="assets/isom.png" alt="Indian School of Motion">
+<img class="hsbc" src="assets/hsbc.svg" alt="HSBC">
+</div></div>
+</div>
+</div>
 <section id="work">
-<div class="workHead"><h2>Selected work</h2></div>
+<div class="workHead"><h2>Selected work</h2><button class="start textlink">Start a project <span>↗</span></button></div>
 <div class="projects">
 <button class="project" data-src="muse" aria-label="Play Meta Muse">
 <span class="frame"><img src="assets/muse.webp" alt=""><video muted loop playsinline preload="none" aria-hidden="true"></video><strong>2.8M+ views on X</strong><span class="stamp">▶ &nbsp;00:34</span></span>
@@ -50,16 +64,16 @@
 <span class="title">InVideo Agent Two</span>Social ad</button>
 </div>
 </section>
-<section class="split" id="services"><h2>Services</h2>
+<section class="split" id="services"><h2>What we do</h2>
 <div>
-<article><h3>Launch films</h3><p>Show us the moment your product clicks for a new user. We’ll build the film around it, from the opening shot to the final sound mix.</p></article>
-<article><h3>Product demos</h3><p>A screen recording can make the best feature easy to miss. We redraw the interface, zoom in on the right details and follow one task from start to finish.</p></article>
-<article><h3>Social edits</h3><p>Send us a long take, a podcast or a folder of phone clips. We’ll find the line worth opening with and cut vertical versions for Reels and Shorts.</p></article>
+<article><h3>Launch films</h3><p>We find the moment worth building a launch around, write the script and carry it through storyboards, animation and sound.</p></article>
+<article><h3>Product demos</h3><p>We follow one task from the first click to the payoff, rebuilding the interface in motion so viewers can see exactly what changed.</p></article>
+<article><h3>Social edits</h3><p>We cut new openings, reframe the action for phones and build captions that carry the story even with the sound off.</p></article>
 </div></section>
-<section class="split" id="studio"><h2>The studio</h2>
-<div><h3>From a rough demo to launch day.</h3>
-<p>Made by Human is a video editing and motion design agency. We work with product teams, brands and creators on the films they launch with and the edits that follow.</p>
-<p>Bring us a walkthrough. We’ll map the story, design the key frames and cut a first pass for your team to review. Once the film is locked, we’ll adapt it for your landing page, ads and social feeds.</p>
+<section class="split" id="studio"><div class="studio-mark"><img src="assets/wordmark.png" alt="Made by Human"></div>
+<div><h2>Inside the studio</h2>
+<p>At Made by Human, our first cut often starts with a screen share. We watch how you use your product and listen for the part you can’t wait to show us.</p>
+<p>That’s where we start the storyboard. You’ll see the key frames and hear the script before we animate, so your team can shape the story while it’s still easy to change.</p>
 <button class="pill start">Start a project <span>↗</span></button></div></section>
 <section class="split" id="faq"><h2>FAQ</h2><div>
 <details><summary>What do I need to send?</summary><p>A rough brief is plenty. Tell us who’s watching, where the video will live and what you want someone to do after seeing it. A screen recording or a voice note works too.</p></details>
@@ -68,13 +82,13 @@
 <details><summary>How do we give feedback?</summary><p>We’ll send a first cut so you can comment on the story and pacing. Once those feel right, we’ll finish the motion, sound and platform exports.</p></details>
 </div></section>
 </main>
-<footer id="contact"><h2>What are you making?</h2><p>Tell us about the project, then book a 30-minute call.</p>
+<footer id="contact"><h2>What are you launching?</h2><p>Tell us about the project, then book a 30-minute call.</p>
 <div class="links"><button class="pill start">Start a project ↗</button></div>
 <div class="bottom"><b>© Made by Human</b><a href="#top">Back to top ↑</a></div></footer>
 <dialog id="player" aria-labelledby="film"><div class="cinema"><div class="playerBar"><b id="film" aria-live="polite"></b><button class="nextFilm">Next film →</button><form method="dialog"><button aria-label="Close video">×</button></form></div><video controls playsinline preload="none" aria-label="Made by Human studio reel" src="assets/reel.mp4"></video><button class="retry" hidden>Retry playback ↻</button></div></dialog>
 <dialog id="brief" aria-labelledby="question">
 <div class="meter"></div>
-<div class="briefTop"><span class="brand"><img src="assets/hand.svg" alt="">Made by<br>Human</span><button class="exit" aria-label="Close project form">×</button></div>
+<div class="briefTop"><span class="brand"><img src="assets/wordmark.png" alt="Made by Human"></span><button class="exit" aria-label="Close project form">×</button></div>
 <form id="steps">
 <div id="count"></div><h2 id="question" tabindex="-1"></h2>
 <div id="fields" role="group" aria-labelledby="question"></div>
@@ -90,3 +104,4 @@
 </div>
 </dialog>
 </body></html>
+

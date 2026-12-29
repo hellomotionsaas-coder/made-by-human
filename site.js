@@ -10,7 +10,7 @@ function playFilm(card){
   $('#film').textContent=title;
   $('.nextFilm').setAttribute('aria-label','Next film');
   video.setAttribute('aria-label',title);
-  video.poster=card?card.querySelector('img').src:$('.cover img').src;
+  video.poster=card?card.querySelector('img').src:$('.hero picture img').src;
   video.src='assets/'+(card?.dataset.src||'reel')+'.mp4';
   if(!dialog.open)dialog.showModal();
   video.play().catch(()=>video.focus());
@@ -147,3 +147,9 @@ if(!reduced.matches && 'IntersectionObserver' in window){
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)all('video').forEach(v=>v.pause());
 });
+
+const siteHeader=$('header');
+const trackHeader=()=>siteHeader.classList.toggle('scrolled',scrollY>24);
+addEventListener('scroll',trackHeader,{passive:true});
+trackHeader();
+matchMedia('(min-width:761px)').addEventListener('change',()=>toggle(false));
