@@ -170,6 +170,37 @@ function paint(){
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(paint)}},{passive:true});
 paint();
 
+/* ---------- Scrollbar: faint, only there while you scroll, still draggable ---------- */
+if(matchMedia('(hover: hover)').matches){
+  const thread=document.createElement('div'), root=document.documentElement;
+  let away, grab=null;
+  thread.className='thread';
+  thread.setAttribute('aria-hidden','true');
+  document.body.append(thread);
+  const size=()=>Math.max(44,innerHeight*innerHeight/root.scrollHeight);
+  const place=()=>{
+    const room=root.scrollHeight-innerHeight;
+    thread.hidden=room<4;
+    thread.style.height=size()+'px';
+    thread.style.transform=`translateY(${Math.min(1,Math.max(0,scrollY/room))*(innerHeight-size())}px)`;
+  };
+  addEventListener('scroll',()=>{
+    place();thread.classList.add('on');
+    clearTimeout(away);away=setTimeout(()=>thread.classList.remove('on'),700);
+  },{passive:true});
+  addEventListener('resize',place);
+  thread.onpointerdown=e=>{
+    if(e.button)return;
+    e.preventDefault();thread.setPointerCapture(e.pointerId);thread.classList.add('held');
+    grab={y:e.clientY,from:scrollY};
+  };
+  thread.onpointermove=e=>{
+    if(grab)scrollTo({top:grab.from+(e.clientY-grab.y)*(root.scrollHeight-innerHeight)/(innerHeight-size()),behavior:'instant'});
+  };
+  thread.onpointerup=thread.onpointercancel=()=>{grab=null;thread.classList.remove('held')};
+  place();
+}
+
 const arrive=new IntersectionObserver(entries=>entries.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add('in');arrive.unobserve(e.target)}
 }),{rootMargin:'0px 0px -8% 0px'});
