@@ -5,10 +5,17 @@ const saveData=navigator.connection?.saveData;
 
 /* ---------- Shared by every page: player, project brief, blur filters ---------- */
 document.body.insertAdjacentHTML('beforeend',`
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mbx" x="-40%" width="180%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 20 20"><path d="M6 4.1c0-1.1 1.2-1.8 2.1-1.2l8.2 5.9c.8.6.8 1.8 0 2.4l-8.2 5.9c-.9.6-2.1 0-2.1-1.2z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 20 20"><rect x="4.5" y="3.5" width="4" height="13" rx="1.4" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.4" fill="currentColor"/></symbol>
+<symbol id="i-muted" viewBox="0 0 20 20"><path d="M3 7.6h2.6L10 4v12l-4.4-3.6H3z" fill="currentColor"/><path d="M13 8l4 4m0-4l-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-sound" viewBox="0 0 20 20"><path d="M3 7.6h2.6L10 4v12l-4.4-3.6H3z" fill="currentColor"/><path d="M12.8 7.4a3.7 3.7 0 0 1 0 5.2M15 5.2a6.8 6.8 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-expand" viewBox="0 0 20 20"><path d="M11.8 3.8h4.4v4.4M16 4l-4.8 4.8M8.2 16.2H3.8v-4.4M4 16l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shrink" viewBox="0 0 20 20"><path d="M15.8 8.4h-4.2V4.2M11.8 8.2l4.6-4.6M4.2 11.6h4.2v4.2M8.2 11.8l-4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<filter id="mbx" x="-40%" width="180%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>
 <dialog id="player" aria-labelledby="videoTitle"><div class="cinema">
   <div class="playerBar"><b id="videoTitle" aria-live="polite"></b><button class="nextvideo">Next video</button><form method="dialog"><button aria-label="Close video">×</button></form></div>
-  <video controls playsinline preload="none"></video><button class="btn retry" hidden>Retry playback</button>
+  <div class="screen film"><video playsinline preload="none"></video><button class="btn retry" hidden>Retry playback</button></div>
 </div></dialog>
 <dialog id="brief" aria-labelledby="question">
   <div class="meter"></div>
@@ -255,6 +262,74 @@ if(filter){
 /* Buttons: a chevron that grows into an arrow */
 all('.go').forEach(btn=>btn.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 13 10" aria-hidden="true"><path class="stem" d="M1 5h10.5"/><path class="tip" d="M7.8 1.2L11.6 5 7.8 8.8"/></svg>'));
 
+/* ---------- The studio's own player ----------
+   One set of controls for the small films on the page and the large one. The icons always
+   follow what the video is really doing, because they are drawn from its own events. */
+const clockText=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function player(host,clip,{length=0,open}={}){
+  const use=id=>'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+  host.insertAdjacentHTML('beforeend','<button class="big" type="button" tabindex="-1" aria-hidden="true">'+use('play')+'</button><div class="ctrl"><button class="pp" type="button">'+use('play')+'</button><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" step="1" aria-label="Seek"><span class="len">'+clockText(length)+'</span><button class="snd" type="button">'+use('sound')+'</button><button class="exp" type="button">'+use('expand')+'</button></div>');
+  const q=s=>host.querySelector(s), pp=q('.pp'), snd=q('.snd'), exp=q('.exp'), bar=q('input');
+  const show=(b,id,label)=>{b.querySelector('use').setAttribute('href','#i-'+id);b.setAttribute('aria-label',label);b.title=label};
+  let dragging=false, looping=false;
+  const time=()=>{
+    const total=clip.duration||length||1, p=Math.min(1,clip.currentTime/total);
+    if(!dragging)bar.value=p*1000;
+    host.style.setProperty('--seen',dragging?bar.value/1000:p);
+    q('.now').textContent=clockText(clip.currentTime);
+    if(clip.duration)q('.len').textContent=clockText(clip.duration);
+    bar.setAttribute('aria-valuetext',clockText(clip.currentTime)+' of '+clockText(total));
+  };
+  const loop=()=>{time();if(clip.paused){looping=false;return}requestAnimationFrame(loop)};
+  const sync=()=>{
+    const going=!clip.paused&&!clip.ended;
+    host.classList.toggle('playing',going);
+    show(pp,going?'pause':'play',going?'Pause':'Play');
+    show(snd,clip.muted||!clip.volume?'muted':'sound',clip.muted?'Turn sound on':'Turn sound off');
+    if(going&&!looping){looping=true;requestAnimationFrame(loop)}else time();
+  };
+  const toggle=()=>{
+    if(clip.paused||clip.ended){clip.held=false;clip.wake?.();clip.play().catch(()=>{})}
+    else{clip.held=true;clip.pause()}
+  };
+  for(const e of ['play','playing','pause','ended','volumechange','loadedmetadata','seeked','emptied'])clip.addEventListener(e,sync);
+  pp.onclick=q('.big').onclick=clip.onclick=toggle;
+  snd.onclick=()=>{
+    clip.muted=!clip.muted;
+    if(!clip.muted)all('.film video').forEach(v=>{if(v!==clip)v.muted=true});   // one voice at a time
+  };
+  bar.oninput=()=>{dragging=true;clip.wake?.();const total=clip.duration||length;if(total)clip.currentTime=bar.value/1000*total;host.style.setProperty('--seen',bar.value/1000)};
+  bar.onchange=()=>{dragging=false;time()};
+  if(open){show(exp,'expand','Open the large player');exp.onclick=open}
+  else{
+    const full=()=>show(exp,document.fullscreenElement?'shrink':'expand',document.fullscreenElement?'Leave full screen':'Full screen');
+    full();
+    document.addEventListener('fullscreenchange',full);
+    exp.onclick=()=>{
+      if(document.fullscreenElement)document.exitFullscreen();
+      else if(host.requestFullscreen)host.requestFullscreen().catch(()=>{});
+      else clip.webkitEnterFullscreen?.();              // iPhone
+    };
+  }
+  sync();
+  return {toggle,sync};
+}
+/* The films inside posts and case studies: swap the plain picture for a player */
+all('.still[data-play]').forEach(old=>{
+  const box=document.createElement('div'), clip=document.createElement('video'), name=old.dataset.play;
+  box.className='still film';
+  box.dataset.film=name;
+  box.setAttribute('role','group');
+  box.setAttribute('aria-label',old.getAttribute('aria-label').replace(/^Play /,'')+' video');
+  Object.assign(clip,{muted:true,loop:true,playsInline:true,preload:'none'});
+  clip.wake=()=>{if(!clip.getAttribute('src'))clip.src='assets/'+name+'.mp4'};
+  clip.addEventListener('playing',()=>clip.classList.add('live'));
+  const [m,s]=old.querySelector('.track').textContent.trim().split(':');
+  box.append(old.querySelector('img'),clip);
+  old.replaceWith(box);
+  player(box,clip,{length:m*60+ +s,open:()=>playVideo(name,clip.currentTime)});
+});
+
 let current=null;
 function playVideo(film,at){
   current=film;
@@ -263,7 +338,9 @@ function playVideo(film,at){
   $('#videoTitle').textContent=title;
   video.setAttribute('aria-label',title);
   video.poster='assets/'+(film&&film!=='muse'?film:'muse-launch')+'.webp';
-  video.src='assets/'+(film||'reel')+'.mp4'+(at?'#t='+at:'');
+  video.src='assets/'+(film||'reel')+'.mp4';
+  // Carry on from the same second, not from the start.
+  if(at>.2)video.addEventListener('loadedmetadata',()=>{if(Math.abs(video.currentTime-at)>.5)video.currentTime=at},{once:true});
   if(!dialog.open){
     dialog.showModal();
     if(!reduced.matches)$('.cinema').animate([{opacity:0,transform:'scale(.9) translateY(40px)',filter:'blur(14px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});
@@ -272,6 +349,25 @@ function playVideo(film,at){
   video.play().catch(()=>video.focus());
 }
 all('.reel').forEach(b=>b.onclick=()=>playVideo(null));
+const big=player($('.screen'),video);
+/* Large player: controls step aside while you watch, keys work anywhere in it */
+let rest;
+function stir(){
+  const screen=$('.screen');
+  screen.classList.remove('idle');clearTimeout(rest);
+  rest=setTimeout(()=>{if(!video.paused&&!screen.querySelector('.ctrl :focus-visible'))screen.classList.add('idle')},2400);
+}
+for(const e of ['pointermove','pointerdown','keydown'])dialog.addEventListener(e,stir);
+video.addEventListener('play',stir);
+video.addEventListener('pause',()=>{clearTimeout(rest);$('.screen').classList.remove('idle')});
+dialog.addEventListener('keydown',e=>{
+  if(e.target.matches('button')&&(e.key===' '||e.key==='Enter')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const jump={ArrowLeft:-5,ArrowRight:5}[e.key];
+  if(jump){e.preventDefault();video.currentTime=Math.max(0,Math.min((video.duration||0)-.1,video.currentTime+jump))}
+  else if(e.key===' '||e.key==='k'){e.preventDefault();big.toggle()}
+  else if(e.key==='m')$('.screen .snd').click();
+  else if(e.key==='f')$('.screen .exp').click();
+});
 const FILMS={muse:'Meta Muse',school:'Indian School of Motion',claude:'InVideo × Claude',uber:'Uber',mcp:'InVideo MCP',offer:'InVideo Agent Two'};
 all('[data-play]').forEach(b=>b.onclick=()=>playVideo(b.dataset.play));
 $('.nextvideo').onclick=()=>{
@@ -304,33 +400,30 @@ cards.forEach(card=>{
 /* ---------- Silent previews that play by themselves while in view ----------
    Case studies on every screen, project cards where there is no mouse to hover. */
 const touch=matchMedia('(hover: none)');
-const slowLine=saveData||/2g|3g/.test(navigator.connection?.effectiveType||'');
+const slowLine=saveData||/2g/.test(navigator.connection?.effectiveType||'');
 if(!reduced.matches&&!slowLine){
   const inView=new IntersectionObserver(entries=>entries.forEach(({target,intersectionRatio})=>{
     const clip=target.querySelector('video');
     if(intersectionRatio>.75&&!document.hidden&&!$('dialog[open]')){
-      if(!clip.src)clip.src='assets/'+(target.dataset.play||target.closest('.project').dataset.src)+'.mp4';
-      clip.muted=true;
+      if(clip.held)return;
+      if(clip.wake)clip.wake();
+      else if(!clip.src)clip.src='assets/'+target.closest('.project').dataset.src+'.mp4';
+      if(!clip.wake)clip.muted=true;
       clip.play().catch(()=>{});
-    }else{clip.pause()}
+    }else if(!clip.paused)clip.pause();
   }),{threshold:[0,.76]});
-  all('.still').forEach(still=>{
-    const clip=document.createElement('video');
-    Object.assign(clip,{muted:true,loop:true,playsInline:true,preload:'none'});
-    clip.setAttribute('aria-hidden','true');
-    clip.onplaying=()=>clip.classList.add('live');
-    clip.ontimeupdate=()=>still.style.setProperty('--seen',clip.currentTime/(clip.duration||1));
-    still.querySelector('img').after(clip);
-    inView.observe(still);
-  });
-  if(touch.matches)cards.forEach(card=>{
+  const films=all('.still.film');
+  films.forEach(f=>inView.observe(f));
+  const frames=touch.matches?cards.map(card=>{
     const frame=card.querySelector('.frame'), clip=frame.querySelector('video');
     clip.onplaying=()=>clip.classList.add('live');
+    clip.onpause=()=>clip.classList.remove('live');
     clip.ontimeupdate=()=>{if(clip.currentTime>8)clip.currentTime=0};   // a taste, not the whole download
     inView.observe(frame);
-  });
+    return frame;
+  }):[];
   // Pick up again after the player or the brief closes.
-  const resume=()=>all('.still,.frame').forEach(el=>{inView.unobserve(el);if(touch.matches||el.matches('.still'))inView.observe(el)});
+  const resume=()=>[...films,...frames].forEach(el=>{inView.unobserve(el);inView.observe(el)});
   dialog.addEventListener('close',resume);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
 }
@@ -383,15 +476,21 @@ if(!reduced.matches){
 
 /* ---------- Case study scenes: they light up as the video beside them plays ---------- */
 all('.scenes').forEach(strip=>{
-  const shots=[...strip.children], clip=strip.closest('.study').querySelector('.still video');
-  shots.forEach(b=>b.onclick=()=>playVideo(b.dataset.film,Number(b.dataset.at)));
-  if(!clip)return;
+  const shots=[...strip.children], clip=strip.closest('.study').querySelector('.film video');
+  shots.forEach(b=>b.onclick=()=>{
+    const from=Number(b.dataset.from)+.05;
+    if(innerWidth<=1000)return playVideo(b.dataset.film,from);
+    clip.wake();clip.held=false;
+    const go=()=>{clip.currentTime=from;clip.play().catch(()=>{})};
+    if(clip.readyState)go();else{clip.addEventListener('loadedmetadata',go,{once:true});clip.load()}
+  });
   const mark=()=>shots.forEach((b,i)=>{
     const from=Number(b.dataset.from), to=Number(shots[i+1]?.dataset.from||clip.duration||60), p=(clip.currentTime-from)/(to-from);
     b.classList.toggle('on',p>=0&&p<1);
     b.style.setProperty('--p',Math.max(0,Math.min(1,p)));
   });
   clip.addEventListener('timeupdate',mark);
+  clip.addEventListener('seeked',mark);
 });
 
 /* The calendar's loading mark turns while you wait. */
@@ -453,6 +552,8 @@ if(reelCard){
     if(!clip.src)clip.src='assets/reel-loop.mp4';
     clip.muted=true;clip.play().catch(()=>{});
   }).observe(reelCard);
+  clip.onplaying=()=>reelCard.querySelector('use').setAttribute('href','#i-expand');
+  clip.onpause=()=>reelCard.querySelector('use').setAttribute('href','#play');
 }
 
 /* ---------- Process: moves on by itself until someone picks a step ---------- */
