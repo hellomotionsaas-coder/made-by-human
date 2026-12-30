@@ -1,101 +1,188 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Made by Human — SaaS Launch Videos &amp; Motion Design</title>
-<meta content="Made by Human is a motion design studio for SaaS teams. We create animated launch videos, feature reveals and product demos." name="description"/>
-<link href="assets/icon.svg" rel="icon"/>
-<link href="layout.css?v=9" rel="stylesheet"/><link href="style.css?v=16" rel="stylesheet"/>
-<script defer="" src="site.js?v=16"></script>
-<link as="font" crossorigin="" href="assets/Switzer-Variable.woff2" rel="preload" type="font/woff2"/>
-<meta content="#030407" name="theme-color"/>
-<meta content="Made by Human — SaaS Launch Videos &amp; Motion Design" property="og:title"/>
-<meta content="https://hellomotionsaas-coder.github.io/made-by-human/assets/liftoff.webp" property="og:image"/>
+<meta name="description" content="Made by Human is a motion design studio for SaaS teams. We create animated launch videos, feature reveals and product demos.">
+<meta name="theme-color" content="#010204">
+<meta property="og:title" content="Made by Human — SaaS Launch Videos &amp; Motion Design">
+<meta property="og:image" content="https://hellomotionsaas-coder.github.io/made-by-human/assets/launch.webp">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/launch.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css?v=75">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="site.js?v=75"></script>
 </head>
-<body id="top">
-<header><div class="navInner"><a aria-label="Made by Human home" href="#top"><span class="brand"><img alt="Made by Human" src="assets/wordmark.png"/></span></a>
-<nav aria-label="Main" id="navigation"><a href="#work">Work</a><a href="#results">Case studies</a><a href="#services">Process</a><a href="#faq">FAQ</a></nav>
-<div class="navActions"><button class="start pill">Start a project</button><button aria-controls="navigation" aria-expanded="false" aria-label="Menu" class="menu"><i></i><i></i></button></div></div></header>
+<body id="top" class="home">
+<a class="skip" href="#work">Skip to work</a>
+<svg hidden>
+  <symbol id="play" viewBox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"/></symbol>
+  <symbol id="bars" viewBox="0 0 16 16"><path d="M2 9h3v5H2zM6.5 3h3v11h-3zM11 6h3v8h-3z" fill="currentColor"/></symbol>
+  <symbol id="turn" viewBox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-3.5-3.5L14 9l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="reply" viewBox="0 0 20 20"><path d="M10 3.2c-4 0-7 2.6-7 6.1 0 2 .9 3.6 2.5 4.7v3l3-1.8 1.5.1c4 0 7-2.6 7-6s-3-6.1-7-6.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="repost" viewBox="0 0 20 20"><path d="M3 8.2L5.8 5.4 8.6 8.2M5.8 5.6v6.6c0 1.2.8 2 2 2h3M17 11.8l-2.8 2.8-2.8-2.8M14.2 14.4V7.8c0-1.2-.8-2-2-2h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 20 20"><path d="M10 16.6S3.2 12.7 3.2 7.9c0-2.2 1.6-3.8 3.6-3.8 1.4 0 2.5.7 3.2 2 .7-1.3 1.8-2 3.2-2 2 0 3.6 1.6 3.6 3.8 0 4.8-6.8 8.7-6.8 8.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="save" viewBox="0 0 20 20"><path d="M5.2 3.4h9.6v13.2L10 13.2l-4.8 3.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.3-7-6.2 7H1.7l7.9-9L1 2h7l4.8 6.3L18.9 2Zm-1.4 18h1.9L6.9 3.9H4.8Z" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="Made by Human home"><span class="mark" aria-hidden="true"></span><span class="word"><img src="assets/wordmark.png" alt="Made by Human"></span></a>
+    <nav id="navigation" aria-label="Main"><a href="#work">Work</a><a href="#results">Case studies</a><a href="#process">Process</a><a href="#faq">FAQ</a></nav>
+    <button class="btn go start">Start a project</button>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
 <main>
-<div aria-labelledby="hero-heading" class="hero">
-<picture><source media="(min-aspect-ratio: 101/100)" srcset="assets/liftoff.webp"/>
-<img alt="" fetchpriority="high" src="assets/liftoff-mobile.png"/></picture>
-<div class="rail">
-<div class="intro">
+  <section class="hero dark" aria-labelledby="hero-heading">
+    <div class="pic"><img src="assets/launch.webp" alt="" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+    <div class="rail">
+      <div class="intro">
+        <h1 id="hero-heading">Launch videos for SaaS.<br>Made by Human.</h1>
+        <p><span class="wide">Script, storyboard, design, motion and sound. <br></span>You bring the product. We handle the rest.</p>
+        <div class="cta"><button class="btn go start only-phone">Start a project</button><button class="btn reel"><svg aria-hidden="true"><use href="#play"/></svg>Watch showreel</button></div>
+        <button class="reel reelCard" aria-label="Watch showreel"><video muted loop playsinline preload="none" poster="assets/reel-loop.webp" aria-hidden="true"></video><span class="glass"><svg aria-hidden="true"><use href="#play"/></svg>Watch showreel</span></button>
+      </div>
+      <div class="ticker" aria-label="Featured brands"><div>
+        <div class="marks"><img class="invideo" src="assets/invideo.svg" alt="invideo"><span class="higgs"><img src="assets/higgs.svg" alt="">Higgsfield</span><img class="fire" src="assets/fire.svg" alt="Fireflies.ai"><img class="isom" src="assets/isom.png" alt="Indian School of Motion"><img class="hsbc" src="assets/hsbc.svg?v=6" alt="HSBC"><span class="phoenix"><img src="assets/phoenix.webp" alt="">Phoenix</span><span class="steam"><i></i>steam</span><img class="kreative" src="assets/kreative.png" alt="Kreative &amp; Co."></div>
+        <div class="marks" aria-hidden="true"><img class="invideo" src="assets/invideo.svg" alt=""><span class="higgs"><img src="assets/higgs.svg" alt="">Higgsfield</span><img class="fire" src="assets/fire.svg" alt=""><img class="isom" src="assets/isom.png" alt=""><img class="hsbc" src="assets/hsbc.svg?v=6" alt=""><span class="phoenix"><img src="assets/phoenix.webp" alt="">Phoenix</span><span class="steam"><i></i>steam</span><img class="kreative" src="assets/kreative.png" alt=""></div>
+      </div></div>
+    </div>
+  </section>
 
-<h1 id="hero-heading">We make launch videos <br/>for SaaS products.</h1>
-<p class="sub">From the first line of the script to the last frame, we design and animate your product launch.</p>
-<button aria-label="Watch our 12-second showreel" class="cover pill"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg> Watch showreel</button>
-</div>
-<div aria-label="Featured brands" class="logo-row-container"><div class="logo-scroll-left"><div class="marks"><img alt="invideo" class="invideo" src="assets/invideo.svg"/><span class="higgs"><img alt="" src="assets/higgs.svg"/>Higgsfield</span><img alt="Fireflies.ai" class="fire" src="assets/fire.svg"/><img alt="Indian School of Motion" class="isom" src="assets/isom.png"/><img alt="HSBC" class="hsbc" src="assets/hsbc.svg?v=6"/><span class="phoenix"><img alt="" src="assets/phoenix.webp"/>Phoenix</span><span class="steam"><i aria-hidden="true"></i>steam</span><img alt="Kreative &amp; Co." class="kreative" src="assets/kreative.png"/></div><div aria-hidden="true" class="marks repeat"><img alt="invideo" class="invideo" src="assets/invideo.svg"/><span class="higgs"><img alt="" src="assets/higgs.svg"/>Higgsfield</span><img alt="Fireflies.ai" class="fire" src="assets/fire.svg"/><img alt="Indian School of Motion" class="isom" src="assets/isom.png"/><img alt="HSBC" class="hsbc" src="assets/hsbc.svg?v=6"/><span class="phoenix"><img alt="" src="assets/phoenix.webp"/>Phoenix</span><span class="steam"><i aria-hidden="true"></i>steam</span><img alt="Kreative &amp; Co." class="kreative" src="assets/kreative.png"/></div></div></div>
-</div></div>
-<section id="work"><div class="rail pad">
-<div class="workHead"><div><h2>Selected launches</h2><p>Six launches and product demos. Tap any video to play.</p></div>
-</div>
-<div class="projects">
-<button aria-label="Play Meta Muse, 34 seconds" class="project" data-src="muse" data-time="34"><span class="cardname"><span aria-hidden="true" class="index">01</span><span class="title">Meta Muse</span><span class="category">Independent concept</span></span><span class="pitch">An AI assistant takes on a morning of meetings, shopping and travel plans.</span>
-<span class="frame"><img alt="" loading="lazy" src="assets/muse-launch.webp"/><video aria-hidden="true" loop="" muted="" playsinline="" preload="none"></video><strong>2.8M+ views on X</strong><span class="stamp">00:34</span><span class="playDisc"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg></span></span>
-</button>
-<button aria-label="Play Indian School of Motion, 41 seconds" class="project" data-src="school" data-time="41"><span class="cardname"><span aria-hidden="true" class="index">02</span><span class="title">Indian School of Motion</span><span class="category">Course launch</span></span><span class="pitch">A motion design class comes to life on a student’s desk.</span>
-<span class="frame"><img alt="" loading="lazy" src="assets/course-story.webp"/><video aria-hidden="true" loop="" muted="" playsinline="" preload="none"></video><strong>310K+ views on X</strong><span class="stamp">00:41</span><span class="playDisc"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg></span></span>
-</button>
-<button aria-label="Play InVideo × Claude, 39 seconds" class="project" data-src="claude" data-time="39"><span class="cardname"><span aria-hidden="true" class="index">03</span><span class="title">InVideo × Claude</span><span class="category">Product walkthrough</span></span><span class="pitch">A prompt in Claude turns a flower into a pixel animation in InVideo.</span>
-<span class="frame"><img alt="" loading="lazy" src="assets/claude.webp?v=9"/><video aria-hidden="true" loop="" muted="" playsinline="" preload="none"></video><span class="stamp">00:39</span><span class="playDisc"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg></span></span>
-</button>
-<button aria-label="Play Uber, 11 seconds" class="project" data-src="uber" data-time="11"><span class="cardname"><span aria-hidden="true" class="index">04</span><span class="title">Uber</span><span class="category">Launch teaser</span></span><span class="pitch">Eleven seconds on the clock. A countdown sets up the reveal.</span>
-<span class="frame"><img alt="" loading="lazy" src="assets/uber.webp?v=9"/><video aria-hidden="true" loop="" muted="" playsinline="" preload="none"></video><span class="stamp">00:11</span><span class="playDisc"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg></span></span>
-</button>
-<button aria-label="Play InVideo MCP, 26 seconds" class="project" data-src="mcp" data-time="26"><span class="cardname"><span aria-hidden="true" class="index">05</span><span class="title">InVideo MCP</span><span class="category">Integration demo</span></span><span class="pitch">A closer look at how a request moves between two connected apps.</span>
-<span class="frame"><img alt="" loading="lazy" src="assets/mcp.webp?v=9"/><video aria-hidden="true" loop="" muted="" playsinline="" preload="none"></video><span class="stamp">00:26</span><span class="playDisc"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg></span></span>
-</button>
-<button aria-label="Play InVideo Agent Two, 31 seconds" class="project" data-src="offer" data-time="31"><span class="cardname"><span aria-hidden="true" class="index">06</span><span class="title">InVideo Agent Two</span><span class="category">Feature reveal</span></span><span class="pitch">A new way to make a video, shown inside the Agent Two workspace.</span>
-<span class="frame"><img alt="" loading="lazy" src="assets/offer.webp?v=9"/><video aria-hidden="true" loop="" muted="" playsinline="" preload="none"></video><span class="stamp">00:31</span><span class="playDisc"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg></span></span>
-</button>
-</div><div class="workEnd"><div><h3>What are you launching next?</h3><p>Show us the product, even if it’s still in Figma.</p></div><button class="start pill">Start a project</button></div></div></section><section id="brands"><div class="rail"><h2>Featured brands</h2><ul class="brandWall"><li><a href="invideo.html"><img alt="invideo" class="invideo" src="assets/invideo.svg"/><small>Case study</small></a></li><li><span class="higgs"><img alt="" src="assets/higgs.svg"/>Higgsfield</span></li><li><img alt="Fireflies.ai" class="fire" src="assets/fire.svg"/></li><li><a href="isom.html"><img alt="Indian School of Motion" class="isom" src="assets/isom.png"/><small>Case study</small></a></li><li><img alt="HSBC" class="hsbc" src="assets/hsbc.svg?v=6"/></li><li><span class="phoenix"><img alt="" src="assets/phoenix.webp"/>Phoenix</span></li><li><span class="steam"><i aria-hidden="true"></i>steam</span></li><li><img alt="Kreative &amp; Co." class="kreative" src="assets/kreative.png"/></li></ul></div></section>
-<section id="results"><div class="rail pad"><div class="sectionHead"><p class="kicker">Behind the launches</p><h2>Case studies</h2></div><article class="study" id="story-muse"><div><p class="byline"><b>Meta Muse</b> · Independent concept</p><h3>A 34-second concept caught the attention of Meta’s AI chief.</h3><ul class="facts"><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>2.8M+ views on X</span></li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>8,630 likes and 5,666 bookmarks</span></li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>A public interview invitation from Alexandr Wang</span></li></ul>
-<div class="studyActions"><a class="pill dark" href="muse.html">Read case study</a><button class="pill soft" data-project="muse">Play video</button></div></div>
-<button aria-label="Play Meta Muse" class="still" data-project="muse"><img alt="" loading="lazy" src="assets/muse-story.webp"/><span class="videoBar"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg><i></i>00:34</span></button></article><aside class="press"><div><h3>Two days after the post</h3><p>Meta’s chief AI officer, Alexandr Wang, shared <a href="https://x.com/Monisburst/status/2136502194124034100" rel="noopener" target="_blank">the original Muse concept</a> with an invitation to interview.</p></div><figure class="tweet"><div class="author"><img alt="" height="44" src="assets/wang.jpg" width="44"/><div><b>Alexandr Wang</b><span>@alexandr_wang</span></div><svg aria-label="X" role="img" viewbox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.3-7-6.2 7H1.7l7.9-9L1 2h7l4.8 6.3L18.9 2Zm-1.4 18h1.9L6.9 3.9H4.8Z" fill="currentColor"></path></svg></div>
-<blockquote>damn this is pretty good<br/>when can you interview?</blockquote><figcaption><a href="https://x.com/alexandr_wang/status/2136982551881527329" rel="noopener" target="_blank">View post on X</a><time datetime="2026-12-27">Dec 27, 2026</time></figcaption></figure></aside><article class="study" id="story-isom"><div><p class="byline"><b>Indian School of Motion</b> · Course launch</p><h3>A motion design course, taught in miniature.</h3><ul class="facts"><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>310K+ views on X</span></li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>41 seconds from the student’s desk to the final design</span></li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>Typography, illustration and 3D animation in one sequence</span></li></ul>
-<div class="studyActions"><a class="pill dark" href="isom.html">Read case study</a><button class="pill soft" data-project="school">Play video</button></div></div>
-<button aria-label="Play Indian School of Motion" class="still" data-project="school"><img alt="" loading="lazy" src="assets/school.webp"/><span class="videoBar"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg><i></i>00:41</span></button></article><article class="study" id="story-invideo"><div><p class="byline"><b>InVideo × Claude</b> · Product walkthrough</p><h3>From a prompt in Claude to a pixel effect in InVideo.</h3><ul class="facts"><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>One workflow shown in 39 seconds</span></li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>The finished animation appears first</span></li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 16 16"><path d="M2 3v3a3 3 0 0 0 3 3h9m-4-4 4 4-4 4"></path></svg><span>The walkthrough follows the prompt into the workspace</span></li></ul>
-<div class="studyActions"><a class="pill dark" href="invideo.html">Read case study</a><button class="pill soft" data-project="claude">Play video</button></div></div>
-<button aria-label="Play InVideo × Claude" class="still" data-project="claude"><img alt="" loading="lazy" src="assets/invideo-story.webp"/><span class="videoBar"><svg aria-hidden="true" class="play" viewbox="0 0 16 16"><path d="M4 2.8Q4 1.4 5.3 2.1L14 7.2Q15.3 8 14 8.8L5.3 13.9Q4 14.6 4 13.2Z" fill="currentColor"></path></svg><i></i>00:39</span></button></article></div></section>
-<section class="night" id="services"><div class="rail pad"><p class="kicker">Our process</p><h2>From demo to launch.</h2><div class="sequence"><div class="chapters"><div class="chapter"><h3><button aria-controls="step1" aria-expanded="true"><span>01</span>Find the story</button></h3><p id="step1">Walk us through one task your customer does every day. We’ll pin down what changes when they use your product and write the script around that moment.</p></div><div class="chapter"><h3><button aria-controls="step2" aria-expanded="false"><span>02</span>Map the sequence</button></h3><p hidden="" id="step2">We lay out the key screens in order. You can check the flow, the wording and the product details before we animate anything.</p></div><div class="chapter"><h3><button aria-controls="step3" aria-expanded="false"><span>03</span>Design the motion</button></h3><p hidden="" id="step3">We rebuild the interface for video. The cursor, type and transitions guide the eye from each action to its result.</p></div><div class="chapter"><h3><button aria-controls="step4" aria-expanded="false"><span>04</span>Prepare for launch</button></h3><p hidden="" id="step4">We check the final sound mix and test the small text on a phone. You get the approved video in the sizes agreed for launch.</p></div></div><div class="art"><div class="screens"><img alt="Find the story" class="active" loading="lazy" src="assets/process-scene.webp"/><img alt="Map the sequence" class="" loading="lazy" src="assets/process-ui.webp"/><img alt="Design the motion" class="" loading="lazy" src="assets/muse-story.webp"/><img alt="Prepare for launch" class="" loading="lazy" src="assets/process-end.webp"/></div><div class="stepControls"><button aria-label="Previous step">←</button><span aria-live="polite">01 / 04</span><button aria-label="Next step">→</button></div></div></div></div></section>
+  <section id="work" aria-labelledby="work-heading"><div class="rail pad">
+    <div class="head"><div><h2 id="work-heading">Selected launches</h2><p>Press play on any of them.</p></div>
+      <div class="filter" role="group" aria-label="Filter videos"><button aria-pressed="true" data-show="all">All</button><button aria-pressed="false" data-show="launch">Launches</button><button aria-pressed="false" data-show="demo">Demos</button></div></div>
+    <div class="projects">
+      <button class="project" data-kind="launch" data-src="muse" data-poster="muse-launch" aria-label="Play Meta Muse, 34 seconds"><span class="who"><img src="assets/logo-meta.svg" alt=""></span><span class="name"><b>Meta Muse</b><small>Independent concept</small></span><span class="pitch">An AI assistant takes on a morning of meetings, shopping and travel plans.</span><span class="frame"><img src="assets/muse-launch.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="badge"><svg aria-hidden="true"><use href="#bars"/></svg>2.9M</span><span class="time">0:34</span></span></button>
+      <button class="project" data-kind="launch" data-src="school" data-poster="school" aria-label="Play Indian School of Motion, 41 seconds"><span class="who"><img src="assets/logo-isom.webp" alt=""></span><span class="name"><b>Indian School of Motion</b><small>Course launch</small></span><span class="pitch">A motion design class comes to life on a student’s desk.</span><span class="frame"><img src="assets/course-story.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="badge"><svg aria-hidden="true"><use href="#bars"/></svg>316K</span><span class="time">0:41</span></span></button>
+      <button class="project" data-kind="demo" data-src="claude" data-poster="claude" aria-label="Play InVideo × Claude, 39 seconds"><span class="who"><img src="assets/logo-invideo.svg" alt=""><img class="with" src="assets/logo-claude.svg" alt=""></span><span class="name"><b>InVideo × Claude</b><small>Product walkthrough</small></span><span class="pitch">A prompt in Claude turns a flower into a pixel animation in InVideo.</span><span class="frame"><img src="assets/claude.webp?v=9" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="time">0:39</span></span></button>
+      <button class="project" data-kind="launch" data-src="uber" data-poster="uber" aria-label="Play Uber, 11 seconds"><span class="who"><img src="assets/logo-uber.svg" alt=""></span><span class="name"><b>Uber</b><small>Launch teaser</small></span><span class="pitch">Eleven seconds on the clock. A countdown sets up the reveal.</span><span class="frame"><img src="assets/uber.webp?v=9" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="time">0:11</span></span></button>
+      <button class="project" data-kind="demo" data-src="mcp" data-poster="mcp" aria-label="Play InVideo MCP, 26 seconds"><span class="who"><img src="assets/logo-invideo.svg" alt=""></span><span class="name"><b>InVideo MCP</b><small>Integration demo</small></span><span class="pitch">How one request moves between two connected apps.</span><span class="frame"><img src="assets/mcp.webp?v=9" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="time">0:26</span></span></button>
+      <button class="project" data-kind="demo" data-src="offer" data-poster="offer" aria-label="Play InVideo Agent Two, 31 seconds"><span class="who"><img src="assets/logo-invideo.svg" alt=""></span><span class="name"><b>InVideo Agent Two</b><small>Feature reveal</small></span><span class="pitch">A new way to make a video, shown inside the Agent Two workspace.</span><span class="frame"><img src="assets/offer.webp?v=9" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="time">0:31</span></span></button>
+    </div>
+    <div class="workEnd"><div class="reels" aria-hidden="true"><div><div><img src="assets/muse-launch.webp" alt="" loading="lazy"><img src="assets/claude.webp" alt="" loading="lazy"><img src="assets/school.webp" alt="" loading="lazy"><img src="assets/muse-launch.webp" alt="" loading="lazy"><img src="assets/claude.webp" alt="" loading="lazy"><img src="assets/school.webp" alt="" loading="lazy"></div><div><img src="assets/uber.webp" alt="" loading="lazy"><img src="assets/course-story.webp" alt="" loading="lazy"><img src="assets/offer.webp" alt="" loading="lazy"><img src="assets/uber.webp" alt="" loading="lazy"><img src="assets/course-story.webp" alt="" loading="lazy"><img src="assets/offer.webp" alt="" loading="lazy"></div><div><img src="assets/process-scene.webp" alt="" loading="lazy"><img src="assets/muse-story.webp" alt="" loading="lazy"><img src="assets/uber.webp" alt="" loading="lazy"><img src="assets/process-scene.webp" alt="" loading="lazy"><img src="assets/muse-story.webp" alt="" loading="lazy"><img src="assets/uber.webp" alt="" loading="lazy"></div></div></div><div><h3>What are you<br>launching next?</h3><p>Show us the product, even if it’s still in Figma.</p><button class="btn go start">Start a project</button></div></div>
+  </div></section>
 
+  <section id="brands" aria-labelledby="brands-heading"><div class="rail">
+    <h2 id="brands-heading">Featured brands</h2>
+    <ul class="wall">
+      <li><a href="invideo.html"><img class="invideo" src="assets/invideo.svg" alt="invideo"><small>Case study</small></a></li>
+      <li><span class="higgs"><img src="assets/higgs.svg" alt="">Higgsfield</span></li>
+      <li><img class="fire" src="assets/fire.svg" alt="Fireflies.ai"></li>
+      <li><a href="isom.html"><img class="isom" src="assets/isom.png" alt="Indian School of Motion"><small>Case study</small></a></li>
+      <li><img class="hsbc" src="assets/hsbc.svg?v=6" alt="HSBC"></li>
+      <li><span class="phoenix"><img src="assets/phoenix.webp" alt="">Phoenix</span></li>
+      <li><span class="steam"><i></i>steam</span></li>
+      <li><img class="kreative" src="assets/kreative.png" alt="Kreative &amp; Co."></li>
+    </ul>
+  </div></section>
 
-<section id="reach"><div class="rail"><svg aria-hidden="true" fill="none" viewbox="0 0 1232 544"><path d="M0 272H1232" stroke="#121619" stroke-dasharray="6 6" stroke-opacity=".16"></path><ellipse cx="616" cy="272" fill="#fafafa" rx="272" ry="156" stroke="#17191b" stroke-dasharray="6 6" stroke-opacity=".4" transform="rotate(-30 616 272)"></ellipse><circle cx="851.56" cy="136" fill="#fafafa" r="11" stroke="#121619" stroke-opacity=".48"></circle></svg><div><h2>18M+</h2><p>combined views across our videos</p></div></div></section><section id="faq"><div class="rail pad questions">
-<div><h2>Frequently asked questions</h2><p>Have a question about your launch?</p><button class="start pill">Start a project</button></div>
-<div class="answers">
-<details><summary>What kinds of videos do you make?</summary><p>We make animated launch videos, feature reveals, product demos and explainers for SaaS teams. If you’re releasing a single feature, we can focus the whole video on what changes for your users.</p></details>
-<details><summary>What do I need to send?</summary><p>A rough brief is plenty. Tell us who’s watching, where the video will live and what you want someone to do after seeing it. A screen recording or a voice note works too.</p></details><details><summary>Can we start before the product is live?</summary><p>Yes. A Figma prototype or a few screens are enough to plan the story. We can animate the interface while your team finishes the build.</p></details><details><summary>How much will it cost?</summary><p>Length, custom animation and the number of versions shape the quote. Send a reference and your deadline so we can price the work and confirm a delivery date.</p></details><details><summary>How do we give feedback?</summary><p>You’ll review the script and storyboard first. Once the scenes are in motion, you can leave comments at the exact frame where you want a change.</p></details>
-<details><summary>How long should our launch video be?</summary><p>Start with the decision you want the viewer to make. Our 11-second Uber teaser builds anticipation. The 39-second InVideo × Claude walkthrough gives people time to follow a complete task. We’ll recommend a runtime once we’ve seen the product.</p></details>
-<details><summary>Can you work with a changing interface?</summary><p>Yes. Flag any screens that are still in progress. We’ll plan those scenes around the user’s actions and agree on a date to lock the final screens before animation.</p></details>
-<details><summary>What will we receive?</summary><p>We’ll agree on the delivery list before we start. Alongside the main video, tell us if you need a silent homepage loop, a captioned version or a specific aspect ratio for an event screen.</p></details>
-<details><summary>What happens after I submit a brief?</summary><p>Choose a time for a 30-minute intro call on Cal.com. Your answers go into the booking details. Finish booking there so we receive your brief.</p></details>
-<details><summary>Can you work from a technical demo?</summary><p>Yes. Show us the workflow as you would to an engineer. We’ll identify what a new customer needs to see, then storyboard the shortest path from their first action to the result.</p></details></div></div></section>
-<section class="night" id="contact"><div class="rail cta"><h2>What are you launching?</h2><p>Bring your demo to a 30-minute call. We’ll talk through the story, timeline and budget.</p><button class="start pill">Start a project</button></div></section>
+  <section id="results" aria-labelledby="results-heading"><div class="rail pad">
+    <div class="head"><div><p class="kicker">Behind the launches</p><h2 id="results-heading">Case studies</h2><p>The idea, the approach and what happened next.</p></div></div>
+    <article class="study">
+      <div class="brief">
+        <div class="caseOf"><span class="who"><img src="assets/logo-meta.svg" alt=""></span><p><b>Meta Muse</b>Independent concept</p></div>
+        <h3>It got a reply from Meta’s AI chief.</h3>
+        <p class="big"><strong>2.9M</strong><span>views on X</span></p>
+        <ul class="tally"><li><svg aria-hidden="true"><use href="#heart"/></svg><b>8.7K</b> likes</li><li><svg aria-hidden="true"><use href="#save"/></svg><b>5.7K</b> saves</li></ul>
+        <div class="actions"><a class="btn go" href="muse.html">Read case study</a><button class="btn" data-play="muse">Play video</button></div>
+      </div>
+      <div class="side">
+        <figure class="post">
+          <div class="who2"><img src="assets/wang.jpg" alt="" width="44" height="44" loading="lazy"><p><b>Alexandr Wang <svg class="tick" viewBox="0 0 22 22" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M20.4 11c0-1.4-.8-2.7-2-3.3.4-1.3.1-2.8-.9-3.8s-2.5-1.3-3.8-.9C13.1 1.8 11.9 1 10.5 1S7.9 1.8 7.3 3c-1.3-.4-2.8-.1-3.8.9s-1.3 2.5-.9 3.8C1.4 8.3.6 9.6.6 11s.8 2.7 2 3.3c-.4 1.3-.1 2.8.9 3.8s2.5 1.3 3.8.9c.6 1.2 1.8 2 3.2 2s2.6-.8 3.2-2c1.3.4 2.8.1 3.8-.9s1.3-2.5.9-3.8c1.2-.6 2-1.9 2-3.3z"/><path fill="#fff" d="M9.6 14.9l-3.2-3.2 1.3-1.3 1.8 1.8 3.9-4.2 1.4 1.2z"/></svg></b><span>@alexandr_wang</span></p><a class="xlink" href="https://x.com/alexandr_wang/status/2136982551881527329" target="_blank" rel="noopener" aria-label="View this post on X"><svg aria-hidden="true"><use href="#x"/></svg></a></div>
+          <blockquote>damn this is pretty good<br><br>when can you interview?</blockquote>
+          <div class="quoted">
+            <div class="who2"><img src="assets/monis.webp" alt="" width="24" height="24" loading="lazy"><p><b>Monis <svg class="tick" viewBox="0 0 22 22" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M20.4 11c0-1.4-.8-2.7-2-3.3.4-1.3.1-2.8-.9-3.8s-2.5-1.3-3.8-.9C13.1 1.8 11.9 1 10.5 1S7.9 1.8 7.3 3c-1.3-.4-2.8-.1-3.8.9s-1.3 2.5-.9 3.8C1.4 8.3.6 9.6.6 11s.8 2.7 2 3.3c-.4 1.3-.1 2.8.9 3.8s2.5 1.3 3.8.9c.6 1.2 1.8 2 3.2 2s2.6-.8 3.2-2c1.3.4 2.8.1 3.8-.9s1.3-2.5.9-3.8c1.2-.6 2-1.9 2-3.3z"/><path fill="#fff" d="M9.6 14.9l-3.2-3.2 1.3-1.3 1.8 1.8 3.9-4.2 1.4 1.2z"/></svg></b><span><a href="https://x.com/Monisburst/status/2136502194124034100" target="_blank" rel="noopener">@Monisburst</a> · Dec 25</span></p></div>
+            <p class="said">This is how I would present <a href="https://x.com/Muse" target="_blank" rel="noopener">@Muse</a> if <a href="https://x.com/Meta" target="_blank" rel="noopener">@Meta</a> hired me.<br><a href="https://x.com/hashtag/motionGraphics" target="_blank" rel="noopener">#motionGraphics</a> <a href="https://x.com/hashtag/cleanwork" target="_blank" rel="noopener">#cleanwork</a></p>
+            <button class="still" data-play="muse" aria-label="Play Meta Muse"><img src="assets/muse-launch.webp" alt="" loading="lazy"><span class="track"><svg aria-hidden="true"><use href="#play"/></svg><i></i>0:34</span></button>
+          </div>
+          <p class="when">Dec 27, 2026 · <b>2.2M</b> Views</p>
+          <div class="counts"><span><svg aria-hidden="true"><use href="#reply"/></svg>525</span><span><svg aria-hidden="true"><use href="#repost"/></svg>809</span><span><svg aria-hidden="true"><use href="#heart"/></svg>20K</span><span><svg aria-hidden="true"><use href="#save"/></svg>6.2K</span></div>
+        </figure>
+      </div>
+    </article>
+    <article class="study">
+      <div class="brief">
+        <div class="caseOf"><span class="who"><img src="assets/logo-isom.webp" alt=""></span><p><b>Indian School of Motion</b>Course launch</p></div>
+        <h3>The founder woke up to it.</h3>
+        <p class="big"><strong>315K</strong><span>views on X</span></p>
+        <ul class="tally"><li><svg aria-hidden="true"><use href="#heart"/></svg><b>266</b> likes</li><li><svg aria-hidden="true"><use href="#save"/></svg><b>294</b> saves</li></ul>
+        <div class="actions"><a class="btn go" href="isom.html">Read case study</a><button class="btn" data-play="school">Play video</button></div>
+      </div>
+      <div class="side">
+        <figure class="post">
+          <div class="who2"><img src="assets/somrat.webp" alt="" width="44" height="44" loading="lazy"><p><b>Somrat Dutta <svg class="tick" viewBox="0 0 22 22" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M20.4 11c0-1.4-.8-2.7-2-3.3.4-1.3.1-2.8-.9-3.8s-2.5-1.3-3.8-.9C13.1 1.8 11.9 1 10.5 1S7.9 1.8 7.3 3c-1.3-.4-2.8-.1-3.8.9s-1.3 2.5-.9 3.8C1.4 8.3.6 9.6.6 11s.8 2.7 2 3.3c-.4 1.3-.1 2.8.9 3.8s2.5 1.3 3.8.9c.6 1.2 1.8 2 3.2 2s2.6-.8 3.2-2c1.3.4 2.8.1 3.8-.9s1.3-2.5.9-3.8c1.2-.6 2-1.9 2-3.3z"/><path fill="#fff" d="M9.6 14.9l-3.2-3.2 1.3-1.3 1.8 1.8 3.9-4.2 1.4 1.2z"/></svg></b><span>@duttasomrattwt</span></p><a class="xlink" href="https://x.com/duttasomrattwt/status/2136730497883758625" target="_blank" rel="noopener" aria-label="View this post on X"><svg aria-hidden="true"><use href="#x"/></svg></a></div>
+          <blockquote>Man what did i woke upto today, blessed my eyes!<br><img class="emoji" src="assets/emoji-plead.png" alt="🥺"><img class="emoji" src="assets/emoji-heart.png" alt="❤️"></blockquote>
+          <div class="quoted">
+            <div class="who2"><img src="assets/monis.webp" alt="" width="24" height="24" loading="lazy"><p><b>Monis <svg class="tick" viewBox="0 0 22 22" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M20.4 11c0-1.4-.8-2.7-2-3.3.4-1.3.1-2.8-.9-3.8s-2.5-1.3-3.8-.9C13.1 1.8 11.9 1 10.5 1S7.9 1.8 7.3 3c-1.3-.4-2.8-.1-3.8.9s-1.3 2.5-.9 3.8C1.4 8.3.6 9.6.6 11s.8 2.7 2 3.3c-.4 1.3-.1 2.8.9 3.8s2.5 1.3 3.8.9c.6 1.2 1.8 2 3.2 2s2.6-.8 3.2-2c1.3.4 2.8.1 3.8-.9s1.3-2.5.9-3.8c1.2-.6 2-1.9 2-3.3z"/><path fill="#fff" d="M9.6 14.9l-3.2-3.2 1.3-1.3 1.8 1.8 3.9-4.2 1.4 1.2z"/></svg></b><span><a href="https://x.com/Monisburst/status/2136466870970863755" target="_blank" rel="noopener">@Monisburst</a> · Dec 25</span></p></div>
+            <p class="said">video for <a href="https://x.com/ischoolofmotion" target="_blank" rel="noopener">@ischoolofmotion</a> take your creativity next level with ISOM.<br>Made by me in after effects 2027 and use google gemini for image and veo 3 for image to broll video <a href="https://x.com/duttasomrattwt" target="_blank" rel="noopener">@duttasomrattwt</a></p>
+            <button class="still" data-play="school" aria-label="Play Indian School of Motion"><img src="assets/school.webp" alt="" loading="lazy"><span class="track"><svg aria-hidden="true"><use href="#play"/></svg><i></i>0:41</span></button>
+          </div>
+          <p class="when">Dec 26, 2026 · <b>16.7K</b> Views</p>
+          <div class="counts"><span><svg aria-hidden="true"><use href="#reply"/></svg>2</span><span><svg aria-hidden="true"><use href="#repost"/></svg>2</span><span><svg aria-hidden="true"><use href="#heart"/></svg>31</span><span><svg aria-hidden="true"><use href="#save"/></svg>14</span></div>
+        </figure>
+      </div>
+    </article>
+  </div></section>
+
+  <section id="process" class="dark" aria-labelledby="process-heading"><div class="rail">
+    <div class="art" aria-hidden="true"><img class="on" src="assets/process-scene.webp" alt="" loading="lazy"><img src="assets/beat10.5.webp" alt="" loading="lazy"><img src="assets/offer.webp?v=9" alt="" loading="lazy"><img src="assets/beat34.5.webp" alt="" loading="lazy"></div>
+    <div class="steps">
+      <h2 id="process-heading">How we take you<br>from demo to launch</h2>
+      <div class="step on"><img class="shot" src="assets/process-scene.webp" alt="" loading="lazy"><button aria-expanded="true" aria-controls="s1">Find the story</button><p id="s1"><span>Show us one task your customer does every day. We find what your product changes, then write the script around it.</span></p><i></i></div>
+      <div class="step"><img class="shot" src="assets/beat10.5.webp" alt="" loading="lazy"><button aria-expanded="false" aria-controls="s2">Map the sequence</button><p id="s2"><span>Every key screen, in order. Check the flow, the wording and the product details before we animate.</span></p><i></i></div>
+      <div class="step"><img class="shot" src="assets/offer.webp?v=9" alt="" loading="lazy"><button aria-expanded="false" aria-controls="s3">Design the motion</button><p id="s3"><span>We rebuild your interface for video. Cursor, type and transitions lead the eye from each action to its result.</span></p><i></i></div>
+      <div class="step"><img class="shot" src="assets/beat34.5.webp" alt="" loading="lazy"><button aria-expanded="false" aria-controls="s4">Prepare for launch</button><p id="s4"><span>Final sound mix. Small text tested on a phone. Delivered in the sizes we agreed.</span></p><i></i></div>
+    </div>
+  </div></section>
+
+  <section id="reach"><div class="rail">
+    <div class="globe" aria-hidden="true"><img src="assets/muse-launch.webp" alt="" loading="lazy"><img src="assets/claude.webp" alt="" loading="lazy"><img src="assets/uber.webp" alt="" loading="lazy"><img src="assets/course-story.webp" alt="" loading="lazy"><img src="assets/offer.webp" alt="" loading="lazy"><img src="assets/mcp.webp" alt="" loading="lazy"></div>
+    <p><strong>18M+</strong><span>views across our videos</span></p>
+  </div></section>
+
+  <section id="faq" aria-labelledby="faq-heading"><div class="rail pad questions">
+    <div><h2 id="faq-heading">Questions we<br>get a lot</h2><p>Something else? Ask us on the call.</p><button class="btn soft go start">Start a project</button></div>
+    <div>
+      <details><summary>What kinds of videos do you make?</summary><p>Launch videos, feature reveals, product demos and explainers, all animated and all for SaaS. Releasing one feature? We’ll build the whole video around what it changes for your users.</p></details>
+      <details><summary>What do I need to send?</summary><p>A rough brief. Who’s watching, where it will live, and what they should do next. A screen recording or a voice note works too.</p></details>
+      <details><summary>Can we start before the product is live?</summary><p>Yes. A Figma prototype or a few screens are enough to plan the story. We animate while your team finishes the build.</p></details>
+      <details><summary>How much will it cost?</summary><p>It depends on length, custom animation and the number of versions. Send a reference and your deadline, and we’ll come back with a price and a delivery date.</p></details>
+      <details><summary>How do we give feedback?</summary><p>Script and storyboard first. Once scenes are moving, you leave comments on the exact frame you want changed.</p></details>
+      <details><summary>How long should our video be?</summary><p>As long as the decision takes. Uber needed 11 seconds to build anticipation. InVideo × Claude needed 39 to show a full task. We’ll recommend a runtime once we’ve seen the product.</p></details>
+      <details><summary>What if our interface is still changing?</summary><p>That’s normal. Flag the unfinished screens, and we’ll plan around them and agree on a date to lock the final ones before we animate.</p></details>
+      <details><summary>What will we receive?</summary><p>The main video, plus whatever we agree up front: a silent homepage loop, a captioned version, or a custom size for an event screen.</p></details>
+      <details><summary>What happens after I send a brief?</summary><p>You pick a time for a 30-minute call on Cal.com. Your answers go in with the booking, so finish it there and we’ll have everything.</p></details>
+      <details><summary>Can you work from a technical demo?</summary><p>Yes. Show us what you’d show an engineer. We’ll find what a new customer needs to see and storyboard the shortest path to it.</p></details>
+    </div>
+  </div></section>
+
+  <section id="contact" class="dark" aria-labelledby="contact-heading">
+  <div class="night-sky" aria-hidden="true"><img src="assets/arc.webp" alt="" loading="lazy"></div>
+  <div class="rail">
+    <span class="mark big" aria-hidden="true"></span>
+    <h2 id="contact-heading">What are you launching?</h2>
+    <p>Bring your demo to a 30-minute call. We’ll cover the story, timeline and budget.</p>
+    <button class="btn go start">Start a project</button>
+  </div></section>
 </main>
-<footer class="night"><div class="rail"><div class="footlinks"><div><a href="#top"><span class="brand"><img alt="Made by Human" src="assets/wordmark.png"/></span></a><p>Motion design for SaaS launches</p></div>
-<div><b>Explore</b><a href="#work">Work</a><a href="#results">Case studies</a><button class="watch">Showreel</button></div><div><b>Work with us</b><a href="#services">Process</a><a href="#faq">FAQ</a><button class="start">Start a project</button></div></div>
-<div class="bottom"><span>© Made by Human</span><a href="#top">Back to top</a></div></div></footer>
-<dialog aria-labelledby="videoTitle" id="player"><div class="cinema"><div class="playerBar"><b aria-live="polite" id="videoTitle"></b><button class="nextvideo">Next video →</button><form method="dialog"><button aria-label="Close video">×</button></form></div><video aria-label="Made by Human studio reel" controls="" playsinline="" preload="none" src="assets/reel.mp4"></video><button class="retry" hidden="">Retry playback ↻</button></div></dialog>
-<dialog aria-labelledby="question" id="brief">
-<div class="meter"></div>
-<div class="briefTop"><span class="brand"><img alt="Made by Human" src="assets/wordmark.png"/></span><button aria-label="Close project form" class="exit">×</button></div>
-<form id="steps">
-<div id="count"></div><h2 id="question" tabindex="-1"></h2>
-<div aria-labelledby="question" id="fields" role="group"></div>
-<p id="hint"></p>
-<div class="actions"><button class="back" type="button">← Back</button><button class="pill advance">Continue →</button></div>
-</form>
-<div hidden="" id="calendar">
-<div id="callTitle">30 MIN   /   GOOGLE MEET</div>
-<h2 tabindex="-1">Pick a time to talk.</h2>
-<p>Finish booking your call in the Cal.com tab. If it didn’t open, use the link below.</p>
-<div id="summary"></div>
-<div class="actions"><button class="back">← Review brief</button><a class="pill" rel="noopener noreferrer" target="_blank">Open Cal.com ↗</a></div>
-</div>
-</dialog>
 
-</body></html>
+<footer class="dark"><div class="rail">
+  <div class="cols">
+    <div><a class="brand" href="index.html" aria-label="Made by Human home"><span class="mark" aria-hidden="true"></span><span class="word"><img src="assets/wordmark.png" alt="Made by Human"></span></a><p>Motion design for SaaS launches.</p></div>
+    <div><b>Explore</b><a href="#work">Work</a><a href="#results">Case studies</a><button class="reel">Showreel</button></div>
+    <div><b>Work with us</b><a href="#process">Process</a><a href="#faq">FAQ</a><button class="start">Start a project</button></div>
+    <div><b>Case studies</b><a href="muse.html">Meta Muse</a><a href="isom.html">Indian School of Motion</a><a href="invideo.html">InVideo × Claude</a></div>
+  </div>
+  <p class="legal">© 2026 Made by Human</p>
+</div></footer>
+</body>
+</html>
