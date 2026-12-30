@@ -256,14 +256,14 @@ if(filter){
 all('.go').forEach(btn=>btn.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 13 10" aria-hidden="true"><path class="stem" d="M1 5h10.5"/><path class="tip" d="M7.8 1.2L11.6 5 7.8 8.8"/></svg>'));
 
 let current=null;
-function playVideo(film){
+function playVideo(film,at){
   current=film;
   $('.retry').hidden=true;
   const title=film?FILMS[film]:'Studio showreel';
   $('#videoTitle').textContent=title;
   video.setAttribute('aria-label',title);
   video.poster='assets/'+(film&&film!=='muse'?film:'muse-launch')+'.webp';
-  video.src='assets/'+(film||'reel')+'.mp4';
+  video.src='assets/'+(film||'reel')+'.mp4'+(at?'#t='+at:'');
   if(!dialog.open){
     dialog.showModal();
     if(!reduced.matches)$('.cinema').animate([{opacity:0,transform:'scale(.9) translateY(40px)',filter:'blur(14px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});
@@ -335,39 +335,114 @@ if(!reduced.matches&&!slowLine){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
 }
 
-/* ---------- 18M+ counts up once ---------- */
-const total=$('#reach strong');
-if(total&&!reduced.matches)new IntersectionObserver(([e],watch)=>{
-  if(!e.isIntersecting)return;
-  watch.disconnect();
-  const from=performance.now();
-  (function count(now){
-    const p=Math.min(1,Math.max(0,(now-from)/1400));
-    total.textContent=Math.round(18*(1-Math.pow(1-p,3)))+'M+';
-    if(p<1)requestAnimationFrame(count);
-  })(from);
-},{threshold:.6}).observe(total);
-
-/* ---------- 18M+: the videos themselves go round the number, slowly, leaning like the logo ---------- */
-const globe=$('.globe'), loader=$('.calWait .mark');
-function orbit(el,draw){
-  let turned=0, clock=0, on=false;
-  draw(0);
-  if(reduced.matches)return;
-  const go=now=>{if(!on)return;turned+=Math.min(.05,(now-clock)/1000);clock=now;draw(turned);requestAnimationFrame(go)};
-  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){clock=performance.now();requestAnimationFrame(go)}}).observe(el);
-}
-if(globe)orbit(globe,s=>{
-  const W=globe.clientWidth, H=globe.clientHeight, lean=-11*Math.PI/180;
-  const R=(W-globe.children[0].offsetWidth)/2, D=H*.36;
-  [...globe.children].forEach((card,i)=>{
-    const a=(i*60+20+s*9)*Math.PI/180, x=Math.cos(a)*R, y=Math.sin(a)*D, near=(Math.sin(a)+1)/2;
-    card.style.transform=`translate(-50%,-50%) translate(${x*Math.cos(lean)-y*Math.sin(lean)}px,${x*Math.sin(lean)+y*Math.cos(lean)}px) scale(${.5+.5*near})`;
-    card.style.opacity=(.35+.65*Math.min(1,near*1.5)).toFixed(3);
-    card.style.zIndex=Math.round(near*10);
+/* ---------- Numbers ----------
+   data-roll: big figures turn like a counter, each digit on its own wheel.
+   data-count: small ones count up. Both run once, when they come into view. */
+function roll(el){
+  const wheels=[...el.textContent].map(ch=>{
+    const s=document.createElement('span');s.textContent=ch;s.className='digit';
+    if(/\d/.test(ch)){
+      const w=document.createElement('span');w.className='wheel';w.setAttribute('aria-hidden','true');
+      w.innerHTML=Array.from({length:10+Number(ch)+1},(_,n)=>'<i>'+n%10+'</i>').join('');
+      s.append(w);s.steps=10+Number(ch);
+    }
+    return s;
   });
+  el.setAttribute('aria-label',el.textContent);
+  el.setAttribute('role','text');
+  el.replaceChildren(...wheels);
+  el.classList.add('rolling');
+  return ()=>wheels.forEach((s,i)=>{
+    if(!s.steps)return;
+    const w=s.firstElementChild, end=-100*s.steps/(s.steps+1);
+    w.animate([{transform:'translateY(0)',filter:'blur(0px)'},{filter:'blur(5px)',offset:.18},{filter:'blur(0px)',offset:.7},{transform:`translateY(${end}%)`,filter:'blur(0px)'}],
+      {duration:1700+i*260,easing:'cubic-bezier(.16,.84,.24,1)',fill:'forwards'})
+      .finished.then(()=>{s.textContent=s.textContent.slice(-1);if(wheels.every(x=>!x.querySelector('.wheel')))el.classList.remove('rolling')}).catch(()=>{});
+  });
+}
+function count(el){
+  const [,n,unit]=el.textContent.match(/([\d.]+)(.*)/), places=(n.split('.')[1]||'').length;
+  el.style.minWidth=el.offsetWidth+'px';
+  el.textContent=(0).toFixed(places)+unit;
+  return ()=>{
+    const from=performance.now();
+    (function step(now){
+      const p=Math.min(1,Math.max(0,(now-from)/1500));
+      el.textContent=(n*(1-Math.pow(1-p,4))).toFixed(places)+unit;
+      if(p<1)requestAnimationFrame(step);
+    })(from);
+  };
+}
+if(!reduced.matches){
+  const starts=new Map(), seen=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){seen.unobserve(e.target);starts.get(e.target)()}
+  }),{threshold:.7});
+  for(const [list,make] of [[all('[data-roll]'),roll],[all('[data-count],.score strong'),count]])
+    list.forEach(el=>{starts.set(el,make(el));seen.observe(el)});
+}
+
+/* ---------- Case study scenes: they light up as the video beside them plays ---------- */
+all('.scenes').forEach(strip=>{
+  const shots=[...strip.children], clip=strip.closest('.study').querySelector('.still video');
+  shots.forEach(b=>b.onclick=()=>playVideo(b.dataset.film,Number(b.dataset.at)));
+  if(!clip)return;
+  const mark=()=>shots.forEach((b,i)=>{
+    const from=Number(b.dataset.from), to=Number(shots[i+1]?.dataset.from||clip.duration||60), p=(clip.currentTime-from)/(to-from);
+    b.classList.toggle('on',p>=0&&p<1);
+    b.style.setProperty('--p',Math.max(0,Math.min(1,p)));
+  });
+  clip.addEventListener('timeupdate',mark);
 });
-orbit(loader,s=>drawMark(loader,s*40));
+
+/* The calendar's loading mark turns while you wait. */
+const loader=$('.calWait .mark');
+if(!reduced.matches){
+  let turned=0, clock=0, on=false;
+  const go=now=>{if(!on)return;turned+=Math.min(.05,(now-clock)/1000)*40;clock=now;drawMark(loader,turned);requestAnimationFrame(go)};
+  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){clock=performance.now();requestAnimationFrame(go)}}).observe(loader);
+}
+
+/* ---------- 18M+: the logo's six dots on their tilted ring, large in front and small behind ---------- */
+const globe=$('.globe');
+if(globe){
+  const ring=globe.querySelector('ellipse'), balls=all('.globe i'), words=$('#reach p'), total=$('#reach strong');
+  let rx=0, ry=0, lean=0, turned=18, clock=0, on=false;
+  function fit(){
+    const W=globe.clientWidth, H=globe.clientHeight, big=balls[0].offsetWidth;
+    lean=-(W<600?13:16);
+    const tilt=lean*Math.PI/180;
+    // Clear of the words above and below, and inside the page at both ends.
+    ry=Math.max(words.offsetHeight/2+big*.62+W*.045,W*.2);
+    rx=Math.sqrt(Math.max(0,((W-big*.72)/2)**2-(ry*Math.sin(tilt))**2))/Math.cos(tilt);
+    for(const [k,v] of Object.entries({cx:W/2,cy:H/2,rx,ry,transform:`rotate(${lean} ${W/2} ${H/2})`}))ring.setAttribute(k,v);
+    draw();
+  }
+  function draw(){
+    const t=lean*Math.PI/180;
+    balls.forEach((ball,i)=>{
+      const a=(i*60+turned)*Math.PI/180, x=Math.cos(a)*rx, y=Math.sin(a)*ry, near=(Math.sin(a)+1)/2;
+      ball.style.transform=`translate(-50%,-50%) translate(${x*Math.cos(t)-y*Math.sin(t)}px,${x*Math.sin(t)+y*Math.cos(t)}px) scale(${.3+.7*near})`;
+      ball.style.setProperty('--far',Math.max(0,.7-near*1.2).toFixed(3));
+    });
+  }
+  const go=now=>{if(!on)return;turned+=Math.min(.05,(now-clock)/1000)*11;clock=now;draw();requestAnimationFrame(go)};
+  fit();
+  addEventListener('resize',fit);
+  document.fonts?.ready.then(fit);
+  if(!reduced.matches){
+    new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){clock=performance.now();requestAnimationFrame(go)}}).observe(globe);
+    new IntersectionObserver(([e],o)=>{
+      if(!e.isIntersecting)return;
+      o.disconnect();
+      const from=performance.now();
+      (function step(now){
+        const p=Math.min(1,Math.max(0,(now-from)/1800)), n=18*(1-Math.pow(1-p,4));
+        total.textContent=p<1?Math.floor(n)+'M+':'18M+';
+        if(p<1)requestAnimationFrame(step);
+      })(from);
+    },{threshold:.6}).observe(total);
+  }
+}
 
 /* ---------- Phone hero: the reel plays in the card, the rocket leaves from its top edge ---------- */
 const reelCard=$('.reelCard');
